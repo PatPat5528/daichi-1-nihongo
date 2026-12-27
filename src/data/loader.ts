@@ -5,10 +5,13 @@ import drillsJson from './drills.json';
 import kanjiJson from './kanji.json';
 import kanjiStrokes1Json from './kanji-strokes-1.json';
 import kanjiStrokes2Json from './kanji-strokes-2.json';
+import kanjiCompoundsJson from './kanji-compounds.json';
 import type {
+  CompoundCategoryId,
   FamilyDrillQuestion,
   FamilyPair,
   GrammarItem,
+  KanjiCompoundItem,
   KanjiItem,
   KanjiStrokeTemplate,
   LessonMeta,
@@ -148,3 +151,14 @@ export const DEFAULT_PRACTICED_KANJI_IDS: string[] = ALL_KANJI.filter(
 export const DEFAULT_NEEDS_PRACTICE_KANJI_IDS: string[] = ALL_KANJI.filter(
   (k) => k.defaultStatus === 'needs_practice'
 ).map((k) => k.id);
+
+export const ALL_COMPOUNDS: KanjiCompoundItem[] = kanjiCompoundsJson as KanjiCompoundItem[];
+export const TOTAL_COMPOUNDS = ALL_COMPOUNDS.length;
+
+export const COMPOUND_CATEGORIES: { id: CompoundCategoryId; label: string; shortLabel: string }[] = [
+  { id: 'school', label: 'Trường học & Học tập', shortLabel: 'Trường học' },
+  { id: 'time', label: 'Thời gian, Buổi & Thứ/Ngày', shortLabel: 'Thời gian & Thứ' },
+  { id: 'work', label: 'Công ty & Công việc', shortLabel: 'Công ty' },
+  { id: 'people', label: 'Quốc gia, Con người & Địa danh', shortLabel: 'Quốc gia & Người' },
+  { id: 'daily', label: 'Đời sống, Đồ vật & Đếm số', shortLabel: 'Đời sống & Số' },
+];

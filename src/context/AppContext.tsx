@@ -32,14 +32,19 @@ interface AppContextValue {
   reviewSet: Set<string>;
   understoodGrammarSet: Set<string>;
   kanjiMasteredSet: Set<string>;
+  compoundMasteredSet: Set<string>;
+  compoundReviewSet: Set<string>;
 
   toggleFurigana: () => void;
   toggleDarkMode: () => void;
+  toggleRomaji: () => void;
   setSpeechRate: (rate: number) => void;
   markMastered: (id: string, mastered?: boolean) => void;
   markReview: (id: string, needReview?: boolean) => void;
   toggleGrammarUnderstood: (id: string) => void;
   setKanjiStatus: (id: string, status: KanjiStatus) => void;
+  markCompoundMastered: (id: string, mastered?: boolean) => void;
+  markCompoundReview: (id: string, needReview?: boolean) => void;
   setLastLessonId: (lessonId: number) => void;
   updateGameRecords: (updater: (prev: GameRecords) => GameRecords) => void;
   recordStudyActivity: () => void;
@@ -94,6 +99,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     () => new Set(progress.kanjiMasteredIds || []),
     [progress.kanjiMasteredIds]
   );
+  const compoundMasteredSet = useMemo(
+    () => new Set(progress.compoundMasteredIds || []),
+    [progress.compoundMasteredIds]
+  );
+  const compoundReviewSet = useMemo(
+    () => new Set(progress.compoundReviewIds || []),
+    [progress.compoundReviewIds]
+  );
 
   const toggleFurigana = useCallback(() => {
     setProgress((prev) => ({
@@ -106,6 +119,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setProgress((prev) => ({
       ...prev,
       settings: { ...prev.settings, darkMode: !prev.settings.darkMode },
+    }));
+  }, []);
+
+  const toggleRomaji = useCallback(() => {
+    setProgress((prev) => ({
+      ...prev,
+      settings: { ...prev.settings, showRomaji: !(prev.settings.showRomaji ?? true) },
     }));
   }, []);
 
@@ -172,6 +192,36 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           ? Array.from(new Set([...curNeeds, id]))
           : curNeeds.filter((x) => x !== id);
       return { ...nextBase, kanjiMasteredIds, kanjiNeedsPracticeIds };
+    });
+  }, []);
+
+  const markCompoundMastered = useCallback((id: string, mastered?: boolean) => {
+    setProgress((prev) => {
+      const nextBase = touchStudyStreak(prev);
+      const curM = nextBase.compoundMasteredIds || [];
+      const curR = nextBase.compoundReviewIds || [];
+      const isCur = curM.includes(id);
+      const target = mastered !== undefined ? mastered : !isCur;
+      const compoundMasteredIds = target
+        ? Array.from(new Set([...curM, id]))
+        : curM.filter((x) => x !== id);
+      const compoundReviewIds = target ? curR.filter((x) => x !== id) : curR;
+      return { ...nextBase, compoundMasteredIds, compoundReviewIds };
+    });
+  }, []);
+
+  const markCompoundReview = useCallback((id: string, needReview?: boolean) => {
+    setProgress((prev) => {
+      const nextBase = touchStudyStreak(prev);
+      const curM = nextBase.compoundMasteredIds || [];
+      const curR = nextBase.compoundReviewIds || [];
+      const isCur = curR.includes(id);
+      const target = needReview !== undefined ? needReview : !isCur;
+      const compoundReviewIds = target
+        ? Array.from(new Set([...curR, id]))
+        : curR.filter((x) => x !== id);
+      const compoundMasteredIds = target ? curM.filter((x) => x !== id) : curM;
+      return { ...nextBase, compoundMasteredIds, compoundReviewIds };
     });
   }, []);
 
@@ -252,13 +302,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     reviewSet,
     understoodGrammarSet,
     kanjiMasteredSet,
+    compoundMasteredSet,
+    compoundReviewSet,
     toggleFurigana,
     toggleDarkMode,
+    toggleRomaji,
     setSpeechRate,
     markMastered,
     markReview,
     toggleGrammarUnderstood,
     setKanjiStatus,
+    markCompoundMastered,
+    markCompoundReview,
     setLastLessonId,
     updateGameRecords,
     recordStudyActivity,

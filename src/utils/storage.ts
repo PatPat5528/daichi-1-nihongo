@@ -35,6 +35,8 @@ export function createDefaultProgress(): UserProgress {
     understoodGrammarIds: [],
     kanjiMasteredIds: [...DEFAULT_PRACTICED_KANJI_IDS],
     kanjiNeedsPracticeIds: [...DEFAULT_NEEDS_PRACTICE_KANJI_IDS],
+    compoundMasteredIds: [],
+    compoundReviewIds: [],
     streakDays: 0,
     lastStudyDate: null,
     totalSessions: 0,
@@ -47,11 +49,15 @@ export function createDefaultProgress(): UserProgress {
       typingBestScore: 0,
       typingBestStreak: 0,
       kanjiQuizBestStreak: 0,
+      compoundMatchBestScore: 0,
+      compoundQuizBestScore: 0,
+      compoundTypingBestScore: 0,
     },
     settings: {
       showFurigana: true,
       darkMode: prefersDark,
       speechRate: 0.92,
+      showRomaji: true,
     },
   };
 }
@@ -74,6 +80,12 @@ export function loadProgress(): UserProgress {
       kanjiNeedsPracticeIds: Array.isArray(parsed.kanjiNeedsPracticeIds)
         ? parsed.kanjiNeedsPracticeIds
         : [...DEFAULT_NEEDS_PRACTICE_KANJI_IDS],
+      compoundMasteredIds: Array.isArray(parsed.compoundMasteredIds)
+        ? parsed.compoundMasteredIds
+        : [],
+      compoundReviewIds: Array.isArray(parsed.compoundReviewIds)
+        ? parsed.compoundReviewIds
+        : [],
       records: {
         ...fallback.records,
         ...(parsed.records || {}),
@@ -140,6 +152,12 @@ export function validateImportedProgress(raw: unknown): UserProgress | null {
     kanjiNeedsPracticeIds: Array.isArray(obj.kanjiNeedsPracticeIds)
       ? Array.from(new Set(obj.kanjiNeedsPracticeIds.filter((x): x is string => typeof x === 'string')))
       : [...DEFAULT_NEEDS_PRACTICE_KANJI_IDS],
+    compoundMasteredIds: Array.isArray(obj.compoundMasteredIds)
+      ? Array.from(new Set(obj.compoundMasteredIds.filter((x): x is string => typeof x === 'string')))
+      : [],
+    compoundReviewIds: Array.isArray(obj.compoundReviewIds)
+      ? Array.from(new Set(obj.compoundReviewIds.filter((x): x is string => typeof x === 'string')))
+      : [],
     streakDays: typeof obj.streakDays === 'number' && obj.streakDays >= 0 ? obj.streakDays : 0,
     lastStudyDate: typeof obj.lastStudyDate === 'string' ? obj.lastStudyDate : null,
     totalSessions: typeof obj.totalSessions === 'number' && obj.totalSessions >= 0 ? obj.totalSessions : 0,

@@ -139,6 +139,30 @@ export interface KanjiStrokeTemplate {
   polylines: [number, number][][];
 }
 
+export type CompoundCategoryId = 'school' | 'time' | 'work' | 'people' | 'daily';
+
+export interface KanjiCompoundComponent {
+  char: string;
+  id: string | null;
+  readingUsed: string;
+  note: string;
+}
+
+export interface KanjiCompoundItem {
+  id: string;
+  jp: string;
+  ruby: string;
+  reading: string;
+  romaji: string;
+  vi: string;
+  category: CompoundCategoryId;
+  kanjiIds: string[];
+  components: KanjiCompoundComponent[];
+  specialReading: boolean;
+  specialNote: string;
+  trapReadings: string[];
+}
+
 export interface GameRecords {
   quizBestScore: number;
   quizBestStreak: number;
@@ -147,6 +171,9 @@ export interface GameRecords {
   typingBestScore: number;
   typingBestStreak: number;
   kanjiQuizBestStreak?: number;
+  compoundMatchBestScore?: number;
+  compoundQuizBestScore?: number;
+  compoundTypingBestScore?: number;
 }
 
 export interface UserProgress {
@@ -155,6 +182,8 @@ export interface UserProgress {
   understoodGrammarIds: string[];
   kanjiMasteredIds?: string[];
   kanjiNeedsPracticeIds?: string[];
+  compoundMasteredIds?: string[];
+  compoundReviewIds?: string[];
   streakDays: number;
   lastStudyDate: string | null; // YYYY-MM-DD
   totalSessions: number;
@@ -164,5 +193,6 @@ export interface UserProgress {
     showFurigana: boolean;
     darkMode: boolean;
     speechRate: number;
+    showRomaji?: boolean;
   };
 }

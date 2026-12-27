@@ -14,7 +14,14 @@ import {
   Keyboard,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { ALL_VOCAB, TOTAL_GRAMMAR, TOTAL_KANJI, TOTAL_KEY_VOCAB, TOTAL_VOCAB } from '../data/loader';
+import {
+  ALL_VOCAB,
+  TOTAL_COMPOUNDS,
+  TOTAL_GRAMMAR,
+  TOTAL_KANJI,
+  TOTAL_KEY_VOCAB,
+  TOTAL_VOCAB,
+} from '../data/loader';
 import { RubyText } from '../components/RubyText';
 import { SpeakButton } from '../components/SpeakButton';
 
@@ -24,6 +31,7 @@ export const ProgressPage: React.FC = () => {
     masteredSet,
     reviewSet,
     kanjiMasteredSet,
+    compoundMasteredSet,
     markMastered,
     markReview,
     setSpeechRate,
@@ -141,7 +149,7 @@ export const ProgressPage: React.FC = () => {
               {kanjiMasteredSet.size}/{TOTAL_KANJI} chữ
             </div>
             <div className="text-[11px] text-slate-500">
-              Chuỗi Quiz viết: {progress.records.kanjiQuizBestStreak || 0}
+              Cụm từ: {compoundMasteredSet.size}/{TOTAL_COMPOUNDS} · Streak: {progress.records.kanjiQuizBestStreak || 0}
             </div>
           </div>
 
