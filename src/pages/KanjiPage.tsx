@@ -5,6 +5,7 @@ import {
   Flame,
   Grid,
   HelpCircle,
+  Layers,
   PenTool,
   Search,
   Sparkles,
@@ -15,7 +16,7 @@ import {
   Eye,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { ALL_KANJI, KANJI_STROKES } from '../data/loader';
+import { ALL_KANJI, KANJI_STROKES, TOTAL_COMPOUNDS } from '../data/loader';
 import type { KanjiItem } from '../types';
 import {
   recognizeKanjiHybrid,
@@ -25,10 +26,11 @@ import {
 } from '../utils/kanjiRecognizer';
 import { KanjiCanvas } from '../components/kanji/KanjiCanvas';
 import { KanjiDetailCard } from '../components/kanji/KanjiDetailCard';
+import { KanjiCompoundsSection } from '../components/kanji/KanjiCompoundsSection';
 import { SpeakButton } from '../components/SpeakButton';
 import { katakanaToHiragana, shuffleArray, stripVietnameseDiacritics } from '../utils/japanese';
 
-type KanjiMode = 'free' | 'quiz' | 'list';
+type KanjiMode = 'free' | 'compounds' | 'quiz' | 'list';
 type ListFilter = 'all' | 'needs_practice' | 'practiced';
 type QuizScope = 'all' | 'needs_practice' | 'part1' | 'part2';
 
@@ -241,11 +243,12 @@ export const KanjiPage: React.FC = () => {
           </p>
         </div>
 
-        <div className="inline-flex rounded-xl p-1 bg-slate-200/70 dark:bg-slate-800 self-start">
+        <div className="inline-flex flex-wrap rounded-xl p-1 bg-slate-200/70 dark:bg-slate-800 self-start gap-0.5">
           {[
             { id: 'free' as const, label: 'Viết tự do', icon: PenTool },
+            { id: 'compounds' as const, label: `Cụm từ (${TOTAL_COMPOUNDS})`, icon: Layers },
             { id: 'quiz' as const, label: 'Thử thách viết', icon: HelpCircle },
-            { id: 'list' as const, label: `48 Chữ (${ALL_KANJI.length})`, icon: Grid },
+            { id: 'list' as const, label: `48 Chữ`, icon: Grid },
           ].map(({ id, label, icon: Icon }) => (
             <button
               key={id}
@@ -423,6 +426,11 @@ export const KanjiPage: React.FC = () => {
             />
           </div>
         </div>
+      )}
+
+      {/* ==================== MODE 1B: KANJI COMPOUNDS (79 TỪ GHÉP) ==================== */}
+      {mode === 'compounds' && (
+        <KanjiCompoundsSection onOpenKanjiPractice={(k) => loadKanjiForTracing(k)} />
       )}
 
       {/* ==================== MODE 2: HANDWRITING QUIZ ==================== */}
