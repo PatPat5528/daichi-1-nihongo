@@ -1,0 +1,34 @@
+import React from 'react';
+import { AppProvider, useApp } from './context/AppContext';
+import { Layout } from './components/Layout';
+import { QuickReferenceDrawer } from './components/QuickReferenceDrawer';
+import { ShareAboutModal } from './components/ShareAboutModal';
+import { HomePage } from './pages/HomePage';
+import { VocabPage } from './pages/VocabPage';
+import { GrammarPage } from './pages/GrammarPage';
+import { GamesPage } from './pages/GamesPage';
+import { ProgressPage } from './pages/ProgressPage';
+
+const AppRouter: React.FC = () => {
+  const { activeTab } = useApp();
+
+  return (
+    <Layout>
+      {activeTab === 'home' && <HomePage />}
+      {activeTab === 'vocab' && <VocabPage />}
+      {activeTab === 'grammar' && <GrammarPage />}
+      {activeTab === 'games' && <GamesPage />}
+      {activeTab === 'progress' && <ProgressPage />}
+      <QuickReferenceDrawer />
+      <ShareAboutModal />
+    </Layout>
+  );
+};
+
+export const App: React.FC = () => (
+  <AppProvider>
+    <AppRouter />
+  </AppProvider>
+);
+
+export default App;
