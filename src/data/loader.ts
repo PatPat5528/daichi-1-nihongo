@@ -1,0 +1,132 @@
+import manifestJson from './manifest.json';
+import familyJson from './family.json';
+import particlesJson from './particles.json';
+import drillsJson from './drills.json';
+import type {
+  FamilyDrillQuestion,
+  FamilyPair,
+  GrammarItem,
+  LessonMeta,
+  ManifestData,
+  ParticleDrillQuestion,
+  ParticleItem,
+  VocabGroupId,
+  VocabItem,
+} from '../types';
+
+// Automatically discover every lesson JSON in src/data/vocab/ and src/data/grammar/
+// Adding Lesson 12 later only requires adding lesson-12.json + 1 entry in manifest.json!
+const vocabModules = import.meta.glob<{ default: VocabItem[] }>('./vocab/lesson-*.json', {
+  eager: true,
+});
+const grammarModules = import.meta.glob<{ default: GrammarItem[] }>('./grammar/lesson-*.json', {
+  eager: true,
+});
+
+export const MANIFEST: ManifestData = manifestJson as ManifestData;
+export const ENABLED_LESSONS: LessonMeta[] = MANIFEST.lessons.filter((l) => l.enabled);
+
+export const ALL_VOCAB: VocabItem[] = ENABLED_LESSONS.flatMap((lesson) => {
+  const key = `./vocab/${lesson.slug}.json`;
+  const mod = vocabModules[key];
+  return mod ? mod.default : [];
+});
+
+export const ALL_GRAMMAR: GrammarItem[] = ENABLED_LESSONS.flatMap((lesson) => {
+  const key = `./grammar/${lesson.slug}.json`;
+  const mod = grammarModules[key];
+  return mod ? mod.default : [];
+});
+
+export const FAMILY_PAIRS: FamilyPair[] = familyJson as FamilyPair[];
+export const PARTICLES: ParticleItem[] = particlesJson as ParticleItem[];
+export const PARTICLE_DRILLS: ParticleDrillQuestion[] = drillsJson.particles as ParticleDrillQuestion[];
+export const FAMILY_DRILLS: FamilyDrillQuestion[] = drillsJson.family as FamilyDrillQuestion[];
+
+export const VOCAB_BY_LESSON: Record<number, VocabItem[]> = ENABLED_LESSONS.reduce(
+  (acc, lesson) => {
+    acc[lesson.id] = ALL_VOCAB.filter((v) => v.lesson === lesson.id);
+    return acc;
+  },
+  {} as Record<number, VocabItem[]>
+);
+
+export const GRAMMAR_BY_LESSON: Record<number, GrammarItem[]> = ENABLED_LESSONS.reduce(
+  (acc, lesson) => {
+    acc[lesson.id] = ALL_GRAMMAR.filter((g) => g.lesson === lesson.id);
+    return acc;
+  },
+  {} as Record<number, GrammarItem[]>
+);
+
+export interface VocabGroupMeta {
+  id: VocabGroupId;
+  label: string;
+  shortLabel: string;
+  description: string;
+  subPos?: { id: string; label: string }[];
+}
+
+export const VOCAB_GROUPS: VocabGroupMeta[] = [
+  {
+    id: 'verbs',
+    label: 'Động từ (Nhóm I / II / III)',
+    shortLabel: 'Động từ',
+    description: 'Tách rõ động từ Nhóm I, Nhóm II và Nhóm III',
+    subPos: [
+      { id: 'V-Ⅰ', label: 'Nhóm I (V-Ⅰ)' },
+      { id: 'V-Ⅱ', label: 'Nhóm II (V-Ⅱ)' },
+      { id: 'V-Ⅲ', label: 'Nhóm III (V-Ⅲ)' },
+    ],
+  },
+  {
+    id: 'adjectives',
+    label: 'Tính từ (いA / なA)',
+    shortLabel: 'Tính từ',
+    description: 'Phân biệt tính từ đuôi い và tính từ đuôi な',
+    subPos: [
+      { id: 'いA', label: 'Tính từ い (いA)' },
+      { id: 'なA', label: 'Tính từ な (なA)' },
+    ],
+  },
+  {
+    id: 'daily',
+    label: 'Danh từ sinh hoạt & Đồ vật',
+    shortLabel: 'Sinh hoạt & Đồ vật',
+    description: 'Đồ dùng, thức ăn, đồ uống, cơ thể, nghề nghiệp & đời sống',
+  },
+  {
+    id: 'time_numbers',
+    label: 'Thời gian, Thứ, Ngày đặc biệt & Số đếm',
+    shortLabel: 'Thời gian & Số đếm',
+    description: 'Giờ phút, thứ, ngày bất quy tắc 1–24, mùa và bộ đếm',
+  },
+  {
+    id: 'places_transport',
+    label: 'Địa điểm, Phương tiện & Vị trí',
+    shortLabel: 'Địa điểm & Vị trí',
+    description: 'Trường học, cửa hàng, phương tiện di chuyển và từ chỉ vị trí',
+  },
+  {
+    id: 'grammar_words',
+    label: 'Từ để hỏi, Chỉ định từ & Trợ từ / Phó từ',
+    shortLabel: 'Hỏi / Chỉ định / Phó từ',
+    description: 'Hệ こ・そ・あ・ど, nghi vấn từ, phó từ mức độ, liên từ',
+  },
+  {
+    id: 'family',
+    label: 'Xưng hô gia đình',
+    shortLabel: 'Gia đình',
+    description: 'Các cặp Gia đình tôi (内) vs. Gia đình người khác (外)',
+  },
+  {
+    id: 'expressions',
+    label: 'Câu giao tiếp thông dụng',
+    shortLabel: 'Giao tiếp',
+    description: 'Chào hỏi, cảm ơn, xin lỗi, gọi món và phản hồi hội thoại',
+  },
+];
+
+export const TOTAL_VOCAB = ALL_VOCAB.length;
+export const TOTAL_KEY_VOCAB = ALL_VOCAB.filter((v) => v.key).length;
+export const TOTAL_GRAMMAR = ALL_GRAMMAR.length;
