@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useMemo, useState, useCallback } from 'react';
-import type { GameId, GameRecords, TabId, UserProgress, VocabGroupId } from '../types';
+import type { GameId, GameRecords, KanjiStatus, TabId, UserProgress, VocabGroupId } from '../types';
 import {
   createDefaultProgress,
   loadProgress,
@@ -31,6 +31,7 @@ interface AppContextValue {
   masteredSet: Set<string>;
   reviewSet: Set<string>;
   understoodGrammarSet: Set<string>;
+  kanjiMasteredSet: Set<string>;
 
   toggleFurigana: () => void;
   toggleDarkMode: () => void;
@@ -38,6 +39,7 @@ interface AppContextValue {
   markMastered: (id: string, mastered?: boolean) => void;
   markReview: (id: string, needReview?: boolean) => void;
   toggleGrammarUnderstood: (id: string) => void;
+  setKanjiStatus: (id: string, status: KanjiStatus) => void;
   setLastLessonId: (lessonId: number) => void;
   updateGameRecords: (updater: (prev: GameRecords) => GameRecords) => void;
   recordStudyActivity: () => void;
@@ -87,6 +89,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const understoodGrammarSet = useMemo(
     () => new Set(progress.understoodGrammarIds),
     [progress.understoodGrammarIds]
+  );
+  const kanjiMasteredSet = useMemo(
+    () => new Set(progress.kanjiMasteredIds || []),
+    [progress.kanjiMasteredIds]
   );
 
   const toggleFurigana = useCallback(() => {
@@ -149,6 +155,23 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         ? nextBase.understoodGrammarIds.filter((x) => x !== id)
         : [...nextBase.understoodGrammarIds, id];
       return { ...nextBase, understoodGrammarIds };
+    });
+  }, []);
+
+  const setKanjiStatus = useCallback((id: string, status: KanjiStatus) => {
+    setProgress((prev) => {
+      const nextBase = touchStudyStreak(prev);
+      const curMastered = nextBase.kanjiMasteredIds || [];
+      const curNeeds = nextBase.kanjiNeedsPracticeIds || [];
+      const kanjiMasteredIds =
+        status === 'practiced'
+          ? Array.from(new Set([...curMastered, id]))
+          : curMastered.filter((x) => x !== id);
+      const kanjiNeedsPracticeIds =
+        status === 'needs_practice'
+          ? Array.from(new Set([...curNeeds, id]))
+          : curNeeds.filter((x) => x !== id);
+      return { ...nextBase, kanjiMasteredIds, kanjiNeedsPracticeIds };
     });
   }, []);
 
@@ -228,12 +251,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     masteredSet,
     reviewSet,
     understoodGrammarSet,
+    kanjiMasteredSet,
     toggleFurigana,
     toggleDarkMode,
     setSpeechRate,
     markMastered,
     markReview,
     toggleGrammarUnderstood,
+    setKanjiStatus,
     setLastLessonId,
     updateGameRecords,
     recordStudyActivity,

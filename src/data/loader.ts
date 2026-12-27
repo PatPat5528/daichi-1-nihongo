@@ -2,10 +2,15 @@ import manifestJson from './manifest.json';
 import familyJson from './family.json';
 import particlesJson from './particles.json';
 import drillsJson from './drills.json';
+import kanjiJson from './kanji.json';
+import kanjiStrokes1Json from './kanji-strokes-1.json';
+import kanjiStrokes2Json from './kanji-strokes-2.json';
 import type {
   FamilyDrillQuestion,
   FamilyPair,
   GrammarItem,
+  KanjiItem,
+  KanjiStrokeTemplate,
   LessonMeta,
   ManifestData,
   ParticleDrillQuestion,
@@ -130,3 +135,16 @@ export const VOCAB_GROUPS: VocabGroupMeta[] = [
 export const TOTAL_VOCAB = ALL_VOCAB.length;
 export const TOTAL_KEY_VOCAB = ALL_VOCAB.filter((v) => v.key).length;
 export const TOTAL_GRAMMAR = ALL_GRAMMAR.length;
+
+export const ALL_KANJI: KanjiItem[] = kanjiJson as KanjiItem[];
+export const KANJI_STROKES: Record<string, KanjiStrokeTemplate> = {
+  ...(kanjiStrokes1Json as unknown as Record<string, KanjiStrokeTemplate>),
+  ...(kanjiStrokes2Json as unknown as Record<string, KanjiStrokeTemplate>),
+};
+export const TOTAL_KANJI = ALL_KANJI.length;
+export const DEFAULT_PRACTICED_KANJI_IDS: string[] = ALL_KANJI.filter(
+  (k) => k.defaultStatus === 'practiced'
+).map((k) => k.id);
+export const DEFAULT_NEEDS_PRACTICE_KANJI_IDS: string[] = ALL_KANJI.filter(
+  (k) => k.defaultStatus === 'needs_practice'
+).map((k) => k.id);

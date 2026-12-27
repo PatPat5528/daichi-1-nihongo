@@ -14,7 +14,7 @@ import {
   Keyboard,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { ALL_VOCAB, TOTAL_GRAMMAR, TOTAL_KEY_VOCAB, TOTAL_VOCAB } from '../data/loader';
+import { ALL_VOCAB, TOTAL_GRAMMAR, TOTAL_KANJI, TOTAL_KEY_VOCAB, TOTAL_VOCAB } from '../data/loader';
 import { RubyText } from '../components/RubyText';
 import { SpeakButton } from '../components/SpeakButton';
 
@@ -23,6 +23,7 @@ export const ProgressPage: React.FC = () => {
     progress,
     masteredSet,
     reviewSet,
+    kanjiMasteredSet,
     markMastered,
     markReview,
     setSpeechRate,
@@ -133,7 +134,17 @@ export const ProgressPage: React.FC = () => {
           </h2>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+          <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+            <div className="text-slate-500 dark:text-slate-400 font-semibold">Luyện viết Kanji</div>
+            <div className="text-lg font-extrabold text-teal-700 dark:text-teal-400 mt-1">
+              {kanjiMasteredSet.size}/{TOTAL_KANJI} chữ
+            </div>
+            <div className="text-[11px] text-slate-500">
+              Chuỗi Quiz viết: {progress.records.kanjiQuizBestStreak || 0}
+            </div>
+          </div>
+
           <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
             <div className="text-slate-500 dark:text-slate-400 font-semibold">Trắc nghiệm Quiz</div>
             <div className="text-lg font-extrabold text-slate-900 dark:text-white mt-1">

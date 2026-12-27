@@ -25,10 +25,12 @@ export const SpeakButton: React.FC<SpeakButtonProps> = ({
 
   const sizeClass =
     size === 'lg'
-      ? 'h-11 px-4 text-sm gap-2'
+      ? 'h-11 px-4 text-sm gap-2 whitespace-nowrap'
       : size === 'md'
-        ? 'h-9 px-3 text-xs gap-1.5'
-        : 'h-8 w-8';
+        ? 'h-9 px-3 text-xs gap-1.5 whitespace-nowrap'
+        : label
+          ? 'h-8 px-2.5 text-xs gap-1.5 whitespace-nowrap'
+          : 'h-8 w-8';
 
   const iconSize = size === 'lg' ? 18 : size === 'md' ? 16 : 15;
 

@@ -109,9 +109,35 @@ export interface ManifestData {
   lessons: LessonMeta[];
 }
 
-export type TabId = 'home' | 'vocab' | 'grammar' | 'games' | 'progress';
+export type TabId = 'home' | 'vocab' | 'grammar' | 'kanji' | 'games' | 'progress';
 
 export type GameId = 'flashcard' | 'quiz' | 'matching' | 'drill' | 'typing';
+
+export interface KanjiWord {
+  jp: string;
+  ruby: string;
+  reading: string;
+  vi: string;
+}
+
+export type KanjiStatus = 'practiced' | 'needs_practice';
+
+export interface KanjiItem {
+  id: string;
+  char: string;
+  strokes: number;
+  meaning: string;
+  kun: string[];
+  on: string[];
+  words: KanjiWord[];
+  defaultStatus: KanjiStatus;
+}
+
+export interface KanjiStrokeTemplate {
+  paths: string[];
+  numbers: [number, number][];
+  polylines: [number, number][][];
+}
 
 export interface GameRecords {
   quizBestScore: number;
@@ -120,12 +146,15 @@ export interface GameRecords {
   drillBestAccuracy: number;
   typingBestScore: number;
   typingBestStreak: number;
+  kanjiQuizBestStreak?: number;
 }
 
 export interface UserProgress {
   masteredVocabIds: string[];
   reviewVocabIds: string[];
   understoodGrammarIds: string[];
+  kanjiMasteredIds?: string[];
+  kanjiNeedsPracticeIds?: string[];
   streakDays: number;
   lastStudyDate: string | null; // YYYY-MM-DD
   totalSessions: number;

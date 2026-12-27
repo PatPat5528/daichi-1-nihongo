@@ -110,6 +110,16 @@ Mở `src/data/manifest.json`, cập nhật `version` / `rangeLabel` (vd: `"Bài
 
 ---
 
+## 3B. Cách bổ sung thêm Chữ Hán (Kanji 055+) vào tab “Luyện viết Kanji”
+
+Dữ liệu Kanji được tách hoàn toàn tại 2 file:
+- `src/data/kanji.json`: danh sách chữ Hán, âm Kun/On, từ vựng có `<ruby>` Furigana và trạng thái mặc định (`"practiced"` hoặc `"needs_practice"`).
+- `src/data/kanji-strokes.json`: dữ liệu nét vẽ chuẩn **KanjiVG** (các đường SVG `paths`, tọa độ số thứ tự nét `numbers`, và tọa độ chuẩn hóa `polylines` cho thuật toán nhận diện viết tay offline).
+
+Khi thêm Kanji mới (ví dụ mục `055`), chỉ cần thêm 1 object vào `src/data/kanji.json` và 1 key tương ứng vào `src/data/kanji-strokes.json` — giao diện, bộ lọc và bộ nhận diện viết tay tự động nhận chữ mới mà không cần sửa code.
+
+---
+
 ## 4. Chạy local & Deploy công khai (1-click)
 
 ```bash

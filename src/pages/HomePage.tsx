@@ -13,6 +13,7 @@ import {
   Keyboard,
   Shuffle,
   HelpCircle,
+  PenTool,
   type LucideIcon,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
@@ -22,6 +23,7 @@ import {
   GRAMMAR_BY_LESSON,
   MANIFEST,
   TOTAL_GRAMMAR,
+  TOTAL_KANJI,
   TOTAL_KEY_VOCAB,
   TOTAL_VOCAB,
   VOCAB_BY_LESSON,
@@ -152,6 +154,15 @@ export const HomePage: React.FC = () => {
                 <span>Luyện {TOTAL_KEY_VOCAB} từ ★ Trọng tâm</span>
               </button>
             )}
+
+            <button
+              type="button"
+              onClick={() => setActiveTab('kanji')}
+              className="inline-flex items-center gap-2 h-11 px-4 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 font-bold text-sm cursor-pointer transition-colors"
+            >
+              <PenTool size={16} />
+              <span>Luyện viết {TOTAL_KANJI} Kanji</span>
+            </button>
 
             <button
               type="button"

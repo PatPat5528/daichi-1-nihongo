@@ -1,4 +1,8 @@
 import type { UserProgress } from '../types';
+import {
+  DEFAULT_NEEDS_PRACTICE_KANJI_IDS,
+  DEFAULT_PRACTICED_KANJI_IDS,
+} from '../data/loader';
 
 const STORAGE_KEY = 'daichi1_progress_v1';
 
@@ -29,6 +33,8 @@ export function createDefaultProgress(): UserProgress {
     masteredVocabIds: [],
     reviewVocabIds: [],
     understoodGrammarIds: [],
+    kanjiMasteredIds: [...DEFAULT_PRACTICED_KANJI_IDS],
+    kanjiNeedsPracticeIds: [...DEFAULT_NEEDS_PRACTICE_KANJI_IDS],
     streakDays: 0,
     lastStudyDate: null,
     totalSessions: 0,
@@ -40,6 +46,7 @@ export function createDefaultProgress(): UserProgress {
       drillBestAccuracy: 0,
       typingBestScore: 0,
       typingBestStreak: 0,
+      kanjiQuizBestStreak: 0,
     },
     settings: {
       showFurigana: true,
@@ -61,6 +68,12 @@ export function loadProgress(): UserProgress {
       masteredVocabIds: Array.isArray(parsed.masteredVocabIds) ? parsed.masteredVocabIds : [],
       reviewVocabIds: Array.isArray(parsed.reviewVocabIds) ? parsed.reviewVocabIds : [],
       understoodGrammarIds: Array.isArray(parsed.understoodGrammarIds) ? parsed.understoodGrammarIds : [],
+      kanjiMasteredIds: Array.isArray(parsed.kanjiMasteredIds)
+        ? parsed.kanjiMasteredIds
+        : [...DEFAULT_PRACTICED_KANJI_IDS],
+      kanjiNeedsPracticeIds: Array.isArray(parsed.kanjiNeedsPracticeIds)
+        ? parsed.kanjiNeedsPracticeIds
+        : [...DEFAULT_NEEDS_PRACTICE_KANJI_IDS],
       records: {
         ...fallback.records,
         ...(parsed.records || {}),
@@ -121,6 +134,12 @@ export function validateImportedProgress(raw: unknown): UserProgress | null {
     masteredVocabIds: Array.from(new Set(mastered)),
     reviewVocabIds: Array.from(new Set(review)),
     understoodGrammarIds: Array.from(new Set(understood)),
+    kanjiMasteredIds: Array.isArray(obj.kanjiMasteredIds)
+      ? Array.from(new Set(obj.kanjiMasteredIds.filter((x): x is string => typeof x === 'string')))
+      : [...DEFAULT_PRACTICED_KANJI_IDS],
+    kanjiNeedsPracticeIds: Array.isArray(obj.kanjiNeedsPracticeIds)
+      ? Array.from(new Set(obj.kanjiNeedsPracticeIds.filter((x): x is string => typeof x === 'string')))
+      : [...DEFAULT_NEEDS_PRACTICE_KANJI_IDS],
     streakDays: typeof obj.streakDays === 'number' && obj.streakDays >= 0 ? obj.streakDays : 0,
     lastStudyDate: typeof obj.lastStudyDate === 'string' ? obj.lastStudyDate : null,
     totalSessions: typeof obj.totalSessions === 'number' && obj.totalSessions >= 0 ? obj.totalSessions : 0,

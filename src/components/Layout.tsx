@@ -9,18 +9,20 @@ import {
   Sun,
   TrendingUp,
   Library,
+  PenTool,
   type LucideIcon,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { MANIFEST } from '../data/loader';
 import type { TabId } from '../types';
 
-const NAV_ITEMS: { id: TabId; label: string; icon: LucideIcon }[] = [
-  { id: 'home', label: 'Trang chủ', icon: Home },
-  { id: 'vocab', label: 'Từ vựng', icon: BookOpen },
-  { id: 'grammar', label: 'Ngữ pháp', icon: GraduationCap },
-  { id: 'games', label: 'Trò chơi', icon: Gamepad2 },
-  { id: 'progress', label: 'Tiến độ', icon: TrendingUp },
+const NAV_ITEMS: { id: TabId; label: string; mobileLabel: string; icon: LucideIcon }[] = [
+  { id: 'home', label: 'Trang chủ', mobileLabel: 'Chính', icon: Home },
+  { id: 'vocab', label: 'Từ vựng', mobileLabel: 'Từ vựng', icon: BookOpen },
+  { id: 'grammar', label: 'Ngữ pháp', mobileLabel: 'Ngữ pháp', icon: GraduationCap },
+  { id: 'kanji', label: 'Viết Kanji', mobileLabel: 'Kanji', icon: PenTool },
+  { id: 'games', label: 'Trò chơi', mobileLabel: 'Chơi', icon: Gamepad2 },
+  { id: 'progress', label: 'Tiến độ', mobileLabel: 'Tiến độ', icon: TrendingUp },
 ];
 
 export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -194,32 +196,32 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
         aria-label="Điều hướng di động"
         className="md:hidden fixed bottom-0 inset-x-0 z-30 border-t border-slate-200 bg-white/95 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/95 pb-safe"
       >
-        <div className="grid grid-cols-5 h-15">
-          {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
+        <div className="grid grid-cols-6 h-15">
+          {NAV_ITEMS.map(({ id, mobileLabel, icon: Icon }) => {
             const active = activeTab === id;
             return (
               <button
                 key={id}
                 type="button"
                 onClick={() => setActiveTab(id)}
-                className={`relative flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition-colors cursor-pointer ${
+                className={`relative flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition-colors cursor-pointer ${
                   active
                     ? 'text-teal-700 dark:text-teal-400'
                     : 'text-slate-500 dark:text-slate-400'
                 }`}
               >
                 {active && (
-                  <span className="absolute top-0 inset-x-4 h-0.5 rounded-full bg-teal-600 dark:bg-teal-400" />
+                  <span className="absolute top-0 inset-x-2.5 h-0.5 rounded-full bg-teal-600 dark:bg-teal-400" />
                 )}
                 <div className="relative">
-                  <Icon size={20} />
+                  <Icon size={19} />
                   {id === 'progress' && reviewCount > 0 && (
-                    <span className="absolute -top-1.5 -right-2.5 min-w-4 h-4 px-1 rounded-full bg-amber-500 text-white text-[10px] font-bold flex items-center justify-center">
+                    <span className="absolute -top-1.5 -right-2.5 min-w-4 h-4 px-1 rounded-full bg-amber-500 text-white text-[9px] font-bold flex items-center justify-center">
                       {reviewCount > 99 ? '99+' : reviewCount}
                     </span>
                   )}
                 </div>
-                <span>{label}</span>
+                <span className="truncate max-w-full px-0.5">{mobileLabel}</span>
               </button>
             );
           })}
