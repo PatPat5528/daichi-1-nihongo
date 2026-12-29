@@ -31,6 +31,7 @@ import {
   TYPING_KANA_DRILLS,
 } from '../data/loader';
 import { JapaneseInput } from '../components/JapaneseInput';
+import { KanjiText } from '../components/KanjiText';
 import { RubyText } from '../components/RubyText';
 import { SpeakButton } from '../components/SpeakButton';
 import {
@@ -662,7 +663,7 @@ export const TypingPage: React.FC = () => {
                   >
                     <div className="min-w-0">
                       <div className="font-jp text-base font-bold text-slate-900 dark:text-white break-words">
-                        {cs.jp}
+                        <KanjiText text={cs.jp} />
                       </div>
                       {cs.vi && (
                         <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -963,7 +964,7 @@ export const TypingPage: React.FC = () => {
                     >
                       <div className="min-w-0">
                         <span className="font-jp font-bold text-slate-900 dark:text-white mr-1.5">
-                          {m.jp}
+                          <KanjiText text={m.jp} />
                         </span>
                         <span className="font-jp text-teal-700 dark:text-teal-300 mr-1.5">
                           ({m.reading})
@@ -1076,7 +1077,7 @@ export const TypingPage: React.FC = () => {
               <div className="space-y-1.5 py-1">
                 {current.ruby && !current.requireKanji && current.displayJp !== current.targetText && (
                   <div className="text-xl sm:text-2xl font-bold text-slate-400 dark:text-slate-500 jp-line">
-                    <RubyText html={current.ruby} forceFurigana={false} />
+                    <RubyText html={current.ruby} forceFurigana={false} interactive={false} />
                   </div>
                 )}
 
@@ -1224,6 +1225,34 @@ export const TypingPage: React.FC = () => {
               </div>
             </div>
           </div>
+
+          {deck.length > 0 && (
+            <div className="text-left space-y-2 pt-1">
+              <div className="text-xs font-extrabold text-slate-600 dark:text-slate-300">
+                Các từ / câu vừa luyện (bấm vào chữ Kanji để tập viết ngay):
+              </div>
+              <div className="max-h-48 overflow-y-auto space-y-1.5 pr-1">
+                {deck.slice(0, Math.max(1, completedItems)).map((item, i) => (
+                  <div
+                    key={`${item.key}-${i}`}
+                    className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 text-xs"
+                  >
+                    <div className="min-w-0">
+                      <div className="font-jp text-sm font-bold text-slate-900 dark:text-white">
+                        {item.ruby ? (
+                          <KanjiText html={item.ruby} />
+                        ) : (
+                          <KanjiText text={item.displayJp} />
+                        )}
+                      </div>
+                      <div className="text-slate-500 dark:text-slate-400 truncate">{item.vi}</div>
+                    </div>
+                    <SpeakButton text={item.reading || item.displayJp} size="sm" />
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           <div className="flex gap-2.5 pt-1">
             <button
