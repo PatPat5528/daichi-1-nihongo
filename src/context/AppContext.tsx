@@ -1,7 +1,18 @@
 import React, { createContext, useContext, useEffect, useMemo, useState, useCallback } from 'react';
-import type { GameId, GameRecords, KanjiStatus, TabId, UserProgress, VocabGroupId } from '../types';
+import type {
+  CustomSentenceNote,
+  GameId,
+  GameRecords,
+  KanjiStatus,
+  TabId,
+  TypingMistakeItem,
+  TypingStats,
+  UserProgress,
+  VocabGroupId,
+} from '../types';
 import {
   createDefaultProgress,
+  createDefaultTypingStats,
   loadProgress,
   saveProgress,
   touchStudyStreak,
@@ -45,6 +56,18 @@ interface AppContextValue {
   setKanjiStatus: (id: string, status: KanjiStatus) => void;
   markCompoundMastered: (id: string, mastered?: boolean) => void;
   markCompoundReview: (id: string, needReview?: boolean) => void;
+  recordTypingSession: (payload: {
+    cpm: number;
+    wpm: number;
+    accuracy: number;
+    charsTyped: number;
+    sprint60Count?: number;
+    sprint60Score?: number;
+  }) => void;
+  recordTypingMistake: (item: Omit<TypingMistakeItem, 'count'>) => void;
+  clearTypingMistake: (key: string) => void;
+  addCustomSentence: (jp: string, vi: string) => void;
+  deleteCustomSentence: (id: string) => void;
   setLastLessonId: (lessonId: number) => void;
   updateGameRecords: (updater: (prev: GameRecords) => GameRecords) => void;
   recordStudyActivity: () => void;
@@ -225,6 +248,91 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     });
   }, []);
 
+  const recordTypingSession = useCallback(
+    (payload: {
+      cpm: number;
+      wpm: number;
+      accuracy: number;
+      charsTyped: number;
+      sprint60Count?: number;
+      sprint60Score?: number;
+    }) => {
+      setProgress((prev) => {
+        const nextBase = touchStudyStreak(prev);
+        const cur: TypingStats = nextBase.typingStats || createDefaultTypingStats();
+        return {
+          ...nextBase,
+          typingStats: {
+            ...cur,
+            bestCpm: Math.max(cur.bestCpm, payload.cpm),
+            bestWpm: Math.max(cur.bestWpm, payload.wpm),
+            bestAccuracy: Math.max(cur.bestAccuracy, payload.accuracy),
+            sprint60BestCount: Math.max(cur.sprint60BestCount, payload.sprint60Count || 0),
+            sprint60BestScore: Math.max(cur.sprint60BestScore, payload.sprint60Score || 0),
+            totalCharsTyped: cur.totalCharsTyped + payload.charsTyped,
+            totalSessions: cur.totalSessions + 1,
+          },
+        };
+      });
+    },
+    []
+  );
+
+  const recordTypingMistake = useCallback((item: Omit<TypingMistakeItem, 'count'>) => {
+    setProgress((prev) => {
+      const cur: TypingStats = prev.typingStats || createDefaultTypingStats();
+      const existing = cur.mistakes.find((m) => m.key === item.key);
+      const nextMistakes = existing
+        ? cur.mistakes.map((m) =>
+            m.key === item.key ? { ...m, count: m.count + 1, reason: item.reason || m.reason } : m
+          )
+        : [{ ...item, count: 1 }, ...cur.mistakes].slice(0, 60);
+      nextMistakes.sort((a, b) => b.count - a.count);
+      return {
+        ...prev,
+        typingStats: { ...cur, mistakes: nextMistakes },
+      };
+    });
+  }, []);
+
+  const clearTypingMistake = useCallback((key: string) => {
+    setProgress((prev) => {
+      const cur: TypingStats = prev.typingStats || createDefaultTypingStats();
+      return {
+        ...prev,
+        typingStats: {
+          ...cur,
+          mistakes: cur.mistakes.filter((m) => m.key !== key),
+        },
+      };
+    });
+  }, []);
+
+  const addCustomSentence = useCallback((jp: string, vi: string) => {
+    const cleanJp = jp.trim();
+    if (!cleanJp) return;
+    setProgress((prev) => {
+      const nextBase = touchStudyStreak(prev);
+      const note: CustomSentenceNote = {
+        id: `cs-${Date.now()}`,
+        jp: cleanJp,
+        vi: vi.trim(),
+        createdAt: new Date().toISOString().slice(0, 10),
+      };
+      return {
+        ...nextBase,
+        customSentences: [note, ...(nextBase.customSentences || [])].slice(0, 100),
+      };
+    });
+  }, []);
+
+  const deleteCustomSentence = useCallback((id: string) => {
+    setProgress((prev) => ({
+      ...prev,
+      customSentences: (prev.customSentences || []).filter((x) => x.id !== id),
+    }));
+  }, []);
+
   const setLastLessonId = useCallback((lessonId: number) => {
     setProgress((prev) => (prev.lastLessonId === lessonId ? prev : { ...prev, lastLessonId: lessonId }));
   }, []);
@@ -314,6 +422,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setKanjiStatus,
     markCompoundMastered,
     markCompoundReview,
+    recordTypingSession,
+    recordTypingMistake,
+    clearTypingMistake,
+    addCustomSentence,
+    deleteCustomSentence,
     setLastLessonId,
     updateGameRecords,
     recordStudyActivity,

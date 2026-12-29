@@ -109,7 +109,7 @@ export interface ManifestData {
   lessons: LessonMeta[];
 }
 
-export type TabId = 'home' | 'vocab' | 'grammar' | 'kanji' | 'games' | 'progress';
+export type TabId = 'home' | 'vocab' | 'grammar' | 'kanji' | 'typing' | 'games' | 'progress';
 
 export type GameId = 'flashcard' | 'quiz' | 'matching' | 'drill' | 'typing';
 
@@ -176,6 +176,43 @@ export interface GameRecords {
   compoundTypingBestScore?: number;
 }
 
+export interface SentenceItem {
+  id: string;
+  lessons: number[];
+  crossLesson: boolean;
+  jp: string;
+  ruby: string;
+  reading: string;
+  vi: string;
+}
+
+export interface CustomSentenceNote {
+  id: string;
+  jp: string;
+  vi: string;
+  createdAt: string;
+}
+
+export interface TypingMistakeItem {
+  key: string; // kana/word identifier
+  jp: string;
+  reading: string;
+  vi: string;
+  count: number;
+  reason?: string;
+}
+
+export interface TypingStats {
+  bestCpm: number;
+  bestWpm: number;
+  bestAccuracy: number;
+  sprint60BestCount: number;
+  sprint60BestScore: number;
+  totalCharsTyped: number;
+  totalSessions: number;
+  mistakes: TypingMistakeItem[];
+}
+
 export interface UserProgress {
   masteredVocabIds: string[];
   reviewVocabIds: string[];
@@ -184,6 +221,8 @@ export interface UserProgress {
   kanjiNeedsPracticeIds?: string[];
   compoundMasteredIds?: string[];
   compoundReviewIds?: string[];
+  typingStats?: TypingStats;
+  customSentences?: CustomSentenceNote[];
   streakDays: number;
   lastStudyDate: string | null; // YYYY-MM-DD
   totalSessions: number;

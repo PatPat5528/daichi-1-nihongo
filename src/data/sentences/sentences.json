@@ -1,0 +1,290 @@
+[
+  {
+    "id": "sent-01",
+    "lessons": [1],
+    "crossLesson": false,
+    "jp": "わたしは学生です。",
+    "ruby": "わたしは<ruby>学<rt>がく</rt></ruby><ruby>生<rt>せい</rt></ruby>です。",
+    "reading": "わたしはがくせいです。",
+    "vi": "Tôi là sinh viên."
+  },
+  {
+    "id": "sent-02",
+    "lessons": [1],
+    "crossLesson": false,
+    "jp": "リンさんは日本語学校の学生です。",
+    "ruby": "リンさんは<ruby>日<rt>に</rt></ruby><ruby>本<rt>ほん</rt></ruby><ruby>語<rt>ご</rt></ruby><ruby>学<rt>がっ</rt></ruby><ruby>校<rt>こう</rt></ruby>の<ruby>学<rt>がく</rt></ruby><ruby>生<rt>せい</rt></ruby>です。",
+    "reading": "りんさんはにほんごがっこうのがくせいです。",
+    "vi": "Lin là sinh viên của trường Nhật ngữ."
+  },
+  {
+    "id": "sent-03",
+    "lessons": [1],
+    "crossLesson": false,
+    "jp": "アンさんは学生じゃありません。",
+    "ruby": "アンさんは<ruby>学<rt>がく</rt></ruby><ruby>生<rt>せい</rt></ruby>じゃありません。",
+    "reading": "あんさんはがくせいじゃありません。",
+    "vi": "An không phải là sinh viên."
+  },
+  {
+    "id": "sent-04",
+    "lessons": [2],
+    "crossLesson": false,
+    "jp": "これはわたしの本です。",
+    "ruby": "これはわたしの<ruby>本<rt>ほん</rt></ruby>です。",
+    "reading": "これはわたしのほんです。",
+    "vi": "Đây là quyển sách của tôi."
+  },
+  {
+    "id": "sent-05",
+    "lessons": [2],
+    "crossLesson": false,
+    "jp": "この車は日本製です。",
+    "ruby": "この<ruby>車<rt>くるま</rt></ruby>は<ruby>日<rt>に</rt></ruby><ruby>本<rt>ほん</rt></ruby><ruby>製<rt>せい</rt></ruby>です。",
+    "reading": "このくるまはにほんせいです。",
+    "vi": "Chiếc ô tô này sản xuất tại Nhật Bản."
+  },
+  {
+    "id": "sent-06",
+    "lessons": [3],
+    "crossLesson": false,
+    "jp": "ここは食堂です。",
+    "ruby": "ここは<ruby>食<rt>しょく</rt></ruby><ruby>堂<rt>どう</rt></ruby>です。",
+    "reading": "ここはしょくどうです。",
+    "vi": "Đây là nhà ăn."
+  },
+  {
+    "id": "sent-07",
+    "lessons": [3],
+    "crossLesson": false,
+    "jp": "トイレはどこですか。",
+    "ruby": "トイレはどこですか。",
+    "reading": "といれはどこですか。",
+    "vi": "Nhà vệ sinh ở đâu ạ?"
+  },
+  {
+    "id": "sent-08",
+    "lessons": [4],
+    "crossLesson": false,
+    "jp": "毎朝パンと野菜を食べます。",
+    "ruby": "<ruby>毎<rt>まい</rt></ruby><ruby>朝<rt>あさ</rt></ruby>パンと<ruby>野<rt>や</rt></ruby><ruby>菜<rt>さい</rt></ruby>を<ruby>食<rt>た</rt></ruby>べます。",
+    "reading": "まいあさぱんとやさいをたべます。",
+    "vi": "Mỗi sáng tôi ăn bánh mì và rau."
+  },
+  {
+    "id": "sent-09",
+    "lessons": [4],
+    "crossLesson": false,
+    "jp": "コンビニでコーヒーを買います。",
+    "ruby": "コンビニでコーヒーを<ruby>買<rt>か</rt></ruby>います。",
+    "reading": "こんびにでこーひーをかいます。",
+    "vi": "Tôi mua cà phê ở cửa hàng tiện lợi."
+  },
+  {
+    "id": "sent-10",
+    "lessons": [4],
+    "crossLesson": false,
+    "jp": "わたしは何も食べません。",
+    "ruby": "わたしは<ruby>何<rt>なに</rt></ruby>も<ruby>食<rt>た</rt></ruby>べません。",
+    "reading": "わたしはなにもたべません。",
+    "vi": "Tôi không ăn gì cả."
+  },
+  {
+    "id": "sent-11",
+    "lessons": [5],
+    "crossLesson": false,
+    "jp": "毎朝七時半に起きます。",
+    "ruby": "<ruby>毎<rt>まい</rt></ruby><ruby>朝<rt>あさ</rt></ruby><ruby>七<rt>しち</rt></ruby><ruby>時<rt>じ</rt></ruby><ruby>半<rt>はん</rt></ruby>に<ruby>起<rt>お</rt></ruby>きます。",
+    "reading": "まいあさしちじはんにおきます。",
+    "vi": "Mỗi sáng tôi thức dậy lúc 7 giờ rưỡi."
+  },
+  {
+    "id": "sent-12",
+    "lessons": [5],
+    "crossLesson": false,
+    "jp": "月曜日から金曜日まで勉強します。",
+    "ruby": "<ruby>月<rt>げつ</rt></ruby><ruby>曜<rt>よう</rt></ruby><ruby>日<rt>び</rt></ruby>から<ruby>金<rt>きん</rt></ruby><ruby>曜<rt>よう</rt></ruby><ruby>日<rt>び</rt></ruby>まで<ruby>勉<rt>べん</rt></ruby><ruby>強<rt>きょう</rt></ruby>します。",
+    "reading": "げつようびからきんようびまでべんきょうします。",
+    "vi": "Tôi học từ thứ Hai đến thứ Sáu."
+  },
+  {
+    "id": "sent-13",
+    "lessons": [5],
+    "crossLesson": false,
+    "jp": "昨日カメラを買いました。",
+    "ruby": "<ruby>昨<rt>きの</rt></ruby><ruby>日<rt>う</rt></ruby>カメラを<ruby>買<rt>か</rt></ruby>いました。",
+    "reading": "きのうかめらをかいました。",
+    "vi": "Hôm qua tôi đã mua máy ảnh."
+  },
+  {
+    "id": "sent-14",
+    "lessons": [6],
+    "crossLesson": false,
+    "jp": "電車で学校へ行きます。",
+    "ruby": "<ruby>電<rt>でん</rt></ruby><ruby>車<rt>しゃ</rt></ruby>で<ruby>学<rt>がっ</rt></ruby><ruby>校<rt>こう</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きます。",
+    "reading": "でんしゃでがっこうへいきます。",
+    "vi": "Tôi đi đến trường bằng tàu điện."
+  },
+  {
+    "id": "sent-15",
+    "lessons": [6],
+    "crossLesson": false,
+    "jp": "一緒に昼ごはんを食べませんか。",
+    "ruby": "<ruby>一<rt>いっ</rt></ruby><ruby>緒<rt>しょ</rt></ruby>に<ruby>昼<rt>ひる</rt></ruby>ごはんを<ruby>食<rt>た</rt></ruby>べませんか。",
+    "reading": "いっしょにひるごはんをたべませんか。",
+    "vi": "Bạn ăn cơm trưa cùng tôi nhé?"
+  },
+  {
+    "id": "sent-16",
+    "lessons": [6],
+    "crossLesson": false,
+    "jp": "日曜日はどこへも行きませんでした。",
+    "ruby": "<ruby>日<rt>にち</rt></ruby><ruby>曜<rt>よう</rt></ruby><ruby>日<rt>び</rt></ruby>はどこへも<ruby>行<rt>い</rt></ruby>きませんでした。",
+    "reading": "にちようびはどこへもいきませんでした。",
+    "vi": "Chủ nhật tôi đã không đi đâu cả."
+  },
+  {
+    "id": "sent-17",
+    "lessons": [7],
+    "crossLesson": false,
+    "jp": "漢字はあまり難しくないです。",
+    "ruby": "<ruby>漢<rt>かん</rt></ruby><ruby>字<rt>じ</rt></ruby>はあまり<ruby>難<rt>むずか</rt></ruby>しくないです。",
+    "reading": "かんじはあまりむずかしくないです。",
+    "vi": "Chữ Hán không khó lắm."
+  },
+  {
+    "id": "sent-18",
+    "lessons": [7],
+    "crossLesson": false,
+    "jp": "富士山は高くて有名な山です。",
+    "ruby": "<ruby>富<rt>ふ</rt></ruby><ruby>士<rt>じ</rt></ruby><ruby>山<rt>さん</rt></ruby>は<ruby>高<rt>たか</rt></ruby>くて<ruby>有<rt>ゆう</rt></ruby><ruby>名<rt>めい</rt></ruby>な<ruby>山<rt>やま</rt></ruby>です。",
+    "reading": "ふじさんはたかくてゆうめいなやまです。",
+    "vi": "Núi Phú Sĩ là ngọn núi cao và nổi tiếng."
+  },
+  {
+    "id": "sent-19",
+    "lessons": [8],
+    "crossLesson": false,
+    "jp": "駅の前に銀行があります。",
+    "ruby": "<ruby>駅<rt>えき</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>に<ruby>銀<rt>ぎん</rt></ruby><ruby>行<rt>こう</rt></ruby>があります。",
+    "reading": "えきのまえにぎんこうがあります。",
+    "vi": "Ở phía trước nhà ga có ngân hàng."
+  },
+  {
+    "id": "sent-20",
+    "lessons": [8],
+    "crossLesson": false,
+    "jp": "教室に学生が四人います。",
+    "ruby": "<ruby>教<rt>きょう</rt></ruby><ruby>室<rt>しつ</rt></ruby>に<ruby>学<rt>がく</rt></ruby><ruby>生<rt>せい</rt></ruby>が<ruby>四<rt>よ</rt></ruby><ruby>人<rt>にん</rt></ruby>います。",
+    "reading": "きょうしつにがくせいがよにんいます。",
+    "vi": "Trong lớp học có 4 sinh viên."
+  },
+  {
+    "id": "sent-21",
+    "lessons": [9],
+    "crossLesson": false,
+    "jp": "わたしは映画が好きです。",
+    "ruby": "わたしは<ruby>映<rt>えい</rt></ruby><ruby>画<rt>が</rt></ruby>が<ruby>好<rt>す</rt></ruby>きです。",
+    "reading": "わたしはえいががすきです。",
+    "vi": "Tôi thích phim ảnh."
+  },
+  {
+    "id": "sent-22",
+    "lessons": [9],
+    "crossLesson": false,
+    "jp": "日本語が少し分かります。",
+    "ruby": "<ruby>日<rt>に</rt></ruby><ruby>本<rt>ほん</rt></ruby><ruby>語<rt>ご</rt></ruby>が<ruby>少<rt>すこ</rt></ruby>し<ruby>分<rt>わ</rt></ruby>かります。",
+    "reading": "にほんごがすこしわかります。",
+    "vi": "Tôi hiểu một chút tiếng Nhật."
+  },
+  {
+    "id": "sent-23",
+    "lessons": [10],
+    "crossLesson": false,
+    "jp": "友達に傘を貸しました。",
+    "ruby": "<ruby>友<rt>とも</rt></ruby><ruby>達<rt>だち</rt></ruby>に<ruby>傘<rt>かさ</rt></ruby>を<ruby>貸<rt>か</rt></ruby>しました。",
+    "reading": "ともだちにかさをかしました。",
+    "vi": "Tôi đã cho bạn mượn cái ô."
+  },
+  {
+    "id": "sent-24",
+    "lessons": [10],
+    "crossLesson": false,
+    "jp": "はしですしを食べます。",
+    "ruby": "はしですしを<ruby>食<rt>た</rt></ruby>べます。",
+    "reading": "はしですしをたべます。",
+    "vi": "Tôi ăn sushi bằng đũa."
+  },
+  {
+    "id": "sent-25",
+    "lessons": [11],
+    "crossLesson": false,
+    "jp": "東京は人が多いです。",
+    "ruby": "<ruby>東<rt>とう</rt></ruby><ruby>京<rt>きょう</rt></ruby>は<ruby>人<rt>ひと</rt></ruby>が<ruby>多<rt>おお</rt></ruby>いです。",
+    "reading": "とうきょうはひとがおおいです。",
+    "vi": "Tokyo đông người."
+  },
+  {
+    "id": "sent-26",
+    "lessons": [11],
+    "crossLesson": false,
+    "jp": "スポーツでサッカーがいちばん好きです。",
+    "ruby": "スポーツでサッカーがいちばん<ruby>好<rt>す</rt></ruby>きです。",
+    "reading": "すぽーつでさっかーがいちばんすきです。",
+    "vi": "Trong các môn thể thao tôi thích bóng đá nhất."
+  },
+  {
+    "id": "sent-27",
+    "lessons": [4, 5, 6],
+    "crossLesson": true,
+    "jp": "昨日友達と図書館へ行って勉強しました。",
+    "ruby": "<ruby>昨<rt>きの</rt></ruby><ruby>日<rt>う</rt></ruby><ruby>友<rt>とも</rt></ruby><ruby>達<rt>だち</rt></ruby>と<ruby>図<rt>と</rt></ruby><ruby>書<rt>しょ</rt></ruby><ruby>館<rt>かん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>って<ruby>勉<rt>べん</rt></ruby><ruby>強<rt>きょう</rt></ruby>しました。",
+    "reading": "きのうともだちととしょかんへいってべんきょうしました。",
+    "vi": "Hôm qua tôi đã đi thư viện cùng bạn và học bài."
+  },
+  {
+    "id": "sent-28",
+    "lessons": [6, 9, 10],
+    "crossLesson": true,
+    "jp": "母の誕生日ですから花を買いました。",
+    "ruby": "<ruby>母<rt>はは</rt></ruby>の<ruby>誕<rt>たん</rt></ruby><ruby>生<rt>じょう</rt></ruby><ruby>日<rt>び</rt></ruby>ですから<ruby>花<rt>はな</rt></ruby>を<ruby>買<rt>か</rt></ruby>いました。",
+    "reading": "ははのたんじょうびですからはなをかいました。",
+    "vi": "Vì là sinh nhật mẹ tôi nên tôi đã mua hoa."
+  },
+  {
+    "id": "sent-29",
+    "lessons": [7, 8, 11],
+    "crossLesson": true,
+    "jp": "わたしの部屋は新しくて静かです。",
+    "ruby": "わたしの<ruby>部<rt>へ</rt></ruby><ruby>屋<rt>や</rt></ruby>は<ruby>新<rt>あたら</rt></ruby>しくて<ruby>静<rt>しず</rt></ruby>かです。",
+    "reading": "わたしのへやはあたらしくてしずかです。",
+    "vi": "Phòng của tôi vừa mới vừa yên tĩnh."
+  },
+  {
+    "id": "sent-30",
+    "lessons": [5, 6, 8],
+    "crossLesson": true,
+    "jp": "午前中に銀行と郵便局へ行きます。",
+    "ruby": "<ruby>午<rt>ご</rt></ruby><ruby>前<rt>ぜん</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>に<ruby>銀<rt>ぎん</rt></ruby><ruby>行<rt>こう</rt></ruby>と<ruby>郵<rt>ゆう</rt></ruby><ruby>便<rt>びん</rt></ruby><ruby>局<rt>きょく</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きます。",
+    "reading": "ごぜんちゅうにぎんこうとゆうびんきょくへいきます。",
+    "vi": "Trong buổi sáng tôi sẽ đi ngân hàng và bưu điện."
+  },
+  {
+    "id": "sent-31",
+    "lessons": [9, 10],
+    "crossLesson": true,
+    "jp": "父は会社員で母は先生です。",
+    "ruby": "<ruby>父<rt>ちち</rt></ruby>は<ruby>会<rt>かい</rt></ruby><ruby>社<rt>しゃ</rt></ruby><ruby>員<rt>いん</rt></ruby>で<ruby>母<rt>はは</rt></ruby>は<ruby>先<rt>せん</rt></ruby><ruby>生<rt>せい</rt></ruby>です。",
+    "reading": "ちちはかいしゃいんではははせんせいです。",
+    "vi": "Bố tôi là nhân viên công ty còn mẹ tôi là giáo viên."
+  },
+  {
+    "id": "sent-32",
+    "lessons": [7, 11],
+    "crossLesson": true,
+    "jp": "日本の生活は大変ですが楽しいです。",
+    "ruby": "<ruby>日<rt>に</rt></ruby><ruby>本<rt>ほん</rt></ruby>の<ruby>生<rt>せい</rt></ruby><ruby>活<rt>かつ</rt></ruby>は<ruby>大<rt>たい</rt></ruby><ruby>変<rt>へん</rt></ruby>ですが<ruby>楽<rt>たの</rt></ruby>しいです。",
+    "reading": "にほんのせいかつはたいへんですがたのしいです。",
+    "vi": "Cuộc sống ở Nhật vất vả nhưng rất vui."
+  }
+]

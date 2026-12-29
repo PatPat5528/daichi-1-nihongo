@@ -1,4 +1,4 @@
-import type { UserProgress } from '../types';
+import type { TypingStats, UserProgress } from '../types';
 import {
   DEFAULT_NEEDS_PRACTICE_KANJI_IDS,
   DEFAULT_PRACTICED_KANJI_IDS,
@@ -23,6 +23,19 @@ export function getYesterdayKey(): string {
   return `${y}-${m}-${day}`;
 }
 
+export function createDefaultTypingStats(): TypingStats {
+  return {
+    bestCpm: 0,
+    bestWpm: 0,
+    bestAccuracy: 0,
+    sprint60BestCount: 0,
+    sprint60BestScore: 0,
+    totalCharsTyped: 0,
+    totalSessions: 0,
+    mistakes: [],
+  };
+}
+
 export function createDefaultProgress(): UserProgress {
   const prefersDark =
     typeof window !== 'undefined' &&
@@ -37,6 +50,8 @@ export function createDefaultProgress(): UserProgress {
     kanjiNeedsPracticeIds: [...DEFAULT_NEEDS_PRACTICE_KANJI_IDS],
     compoundMasteredIds: [],
     compoundReviewIds: [],
+    typingStats: createDefaultTypingStats(),
+    customSentences: [],
     streakDays: 0,
     lastStudyDate: null,
     totalSessions: 0,
@@ -86,6 +101,12 @@ export function loadProgress(): UserProgress {
       compoundReviewIds: Array.isArray(parsed.compoundReviewIds)
         ? parsed.compoundReviewIds
         : [],
+      typingStats: {
+        ...createDefaultTypingStats(),
+        ...(parsed.typingStats || {}),
+        mistakes: Array.isArray(parsed.typingStats?.mistakes) ? parsed.typingStats.mistakes : [],
+      },
+      customSentences: Array.isArray(parsed.customSentences) ? parsed.customSentences : [],
       records: {
         ...fallback.records,
         ...(parsed.records || {}),
@@ -158,6 +179,17 @@ export function validateImportedProgress(raw: unknown): UserProgress | null {
     compoundReviewIds: Array.isArray(obj.compoundReviewIds)
       ? Array.from(new Set(obj.compoundReviewIds.filter((x): x is string => typeof x === 'string')))
       : [],
+    typingStats:
+      typeof obj.typingStats === 'object' && obj.typingStats
+        ? {
+            ...createDefaultTypingStats(),
+            ...(obj.typingStats as Partial<TypingStats>),
+            mistakes: Array.isArray((obj.typingStats as Partial<TypingStats>).mistakes)
+              ? ((obj.typingStats as Partial<TypingStats>).mistakes || [])
+              : [],
+          }
+        : createDefaultTypingStats(),
+    customSentences: Array.isArray(obj.customSentences) ? obj.customSentences : [],
     streakDays: typeof obj.streakDays === 'number' && obj.streakDays >= 0 ? obj.streakDays : 0,
     lastStudyDate: typeof obj.lastStudyDate === 'string' ? obj.lastStudyDate : null,
     totalSessions: typeof obj.totalSessions === 'number' && obj.totalSessions >= 0 ? obj.totalSessions : 0,

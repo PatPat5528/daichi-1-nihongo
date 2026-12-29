@@ -6,6 +6,9 @@ import kanjiJson from './kanji.json';
 import kanjiStrokes1Json from './kanji-strokes-1.json';
 import kanjiStrokes2Json from './kanji-strokes-2.json';
 import kanjiCompoundsJson from './kanji-compounds.json';
+import sentencesJson from './sentences/sentences.json';
+import typingKanaJson from './typing-kana.json';
+import { buildImeDictionary } from '../utils/ime';
 import type {
   CompoundCategoryId,
   FamilyDrillQuestion,
@@ -18,6 +21,7 @@ import type {
   ManifestData,
   ParticleDrillQuestion,
   ParticleItem,
+  SentenceItem,
   VocabGroupId,
   VocabItem,
 } from '../types';
@@ -162,3 +166,23 @@ export const COMPOUND_CATEGORIES: { id: CompoundCategoryId; label: string; short
   { id: 'people', label: 'Quốc gia, Con người & Địa danh', shortLabel: 'Quốc gia & Người' },
   { id: 'daily', label: 'Đời sống, Đồ vật & Đếm số', shortLabel: 'Đời sống & Số' },
 ];
+
+export const ALL_SENTENCES: SentenceItem[] = sentencesJson as SentenceItem[];
+
+export interface TypingKanaDrill {
+  id: string;
+  sub: 'basic' | 'dakuon' | 'yoon' | 'sokuon' | 'long';
+  mode: 'hiragana' | 'katakana';
+  target: string;
+  romaji: string;
+  vi: string;
+}
+
+export const TYPING_KANA_DRILLS: TypingKanaDrill[] = typingKanaJson as TypingKanaDrill[];
+
+export const IME_DICTIONARY = buildImeDictionary({
+  vocab: ALL_VOCAB,
+  compounds: ALL_COMPOUNDS,
+  kanji: ALL_KANJI,
+  family: FAMILY_PAIRS,
+});
