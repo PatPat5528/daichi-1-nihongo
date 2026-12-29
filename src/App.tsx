@@ -8,6 +8,7 @@ import { VocabPage } from './pages/VocabPage';
 import { GrammarPage } from './pages/GrammarPage';
 import { GamesPage } from './pages/GamesPage';
 import { KanjiPage } from './pages/KanjiPage';
+import { TypingPage } from './pages/TypingPage';
 import { ProgressPage } from './pages/ProgressPage';
 
 const AppRouter: React.FC = () => {
@@ -19,6 +20,7 @@ const AppRouter: React.FC = () => {
       {activeTab === 'vocab' && <VocabPage />}
       {activeTab === 'grammar' && <GrammarPage />}
       {activeTab === 'kanji' && <KanjiPage />}
+      {activeTab === 'typing' && <TypingPage />}
       {activeTab === 'games' && <GamesPage />}
       {activeTab === 'progress' && <ProgressPage />}
       <QuickReferenceDrawer />

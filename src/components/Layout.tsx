@@ -4,6 +4,7 @@ import {
   Gamepad2,
   GraduationCap,
   Home,
+  Keyboard,
   Moon,
   Share2,
   Sun,
@@ -21,6 +22,7 @@ const NAV_ITEMS: { id: TabId; label: string; mobileLabel: string; icon: LucideIc
   { id: 'vocab', label: 'Từ vựng', mobileLabel: 'Từ vựng', icon: BookOpen },
   { id: 'grammar', label: 'Ngữ pháp', mobileLabel: 'Ngữ pháp', icon: GraduationCap },
   { id: 'kanji', label: 'Viết Kanji', mobileLabel: 'Kanji', icon: PenTool },
+  { id: 'typing', label: 'Đánh máy', mobileLabel: 'Gõ', icon: Keyboard },
   { id: 'games', label: 'Trò chơi', mobileLabel: 'Chơi', icon: Gamepad2 },
   { id: 'progress', label: 'Tiến độ', mobileLabel: 'Tiến độ', icon: TrendingUp },
 ];
@@ -196,7 +198,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
         aria-label="Điều hướng di động"
         className="md:hidden fixed bottom-0 inset-x-0 z-30 border-t border-slate-200 bg-white/95 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/95 pb-safe"
       >
-        <div className="grid grid-cols-6 h-15">
+        <div className="grid grid-cols-7 h-15">
           {NAV_ITEMS.map(({ id, mobileLabel, icon: Icon }) => {
             const active = activeTab === id;
             return (
