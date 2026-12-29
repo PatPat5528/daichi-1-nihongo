@@ -109,7 +109,7 @@ export interface ManifestData {
   lessons: LessonMeta[];
 }
 
-export type TabId = 'home' | 'vocab' | 'grammar' | 'kanji' | 'typing' | 'games' | 'progress';
+export type TabId = 'home' | 'vocab' | 'grammar' | 'sentences' | 'kanji' | 'typing' | 'games' | 'progress';
 
 export type GameId = 'flashcard' | 'quiz' | 'matching' | 'drill' | 'typing';
 
@@ -176,14 +176,65 @@ export interface GameRecords {
   compoundTypingBestScore?: number;
 }
 
+export interface SentenceBreakdownToken {
+  token: string;
+  reading: string;
+  role: string;
+  note: string;
+}
+
+export interface SentenceHints {
+  grammar: string;
+  vocab: string;
+  template: string;
+}
+
 export interface SentenceItem {
   id: string;
+  lesson: number;
+  setId: string;
+  difficulty: 1 | 2 | 3;
+  tags: string[];
+  grammarPattern: string;
+  kanjiIds: string[];
+  jp: string;
+  jpWithRuby: string;
+  hiragana: string;
+  romaji: string;
+  vi: string;
+  acceptedJp: string[];
+  acceptedVi: string[];
+  blocksJp: string[];
+  blocksVi: string[];
+  hints: SentenceHints;
+  breakdown: SentenceBreakdownToken[];
+  commonMistake?: string;
+  // Backwards-compatible aliases used in TypingPage
   lessons: number[];
   crossLesson: boolean;
-  jp: string;
   ruby: string;
   reading: string;
-  vi: string;
+}
+
+export interface SentenceSetMeta {
+  id: string;
+  lesson: number;
+  title: string;
+  file: string;
+  count: number;
+}
+
+export interface SentenceManifestData {
+  version: string;
+  source: string;
+  totalSentences: number;
+  sets: SentenceSetMeta[];
+}
+
+export interface KanjiModalRequest {
+  char: string;
+  contextChars?: string[];
+  spoilerSafe?: boolean;
 }
 
 export interface CustomSentenceNote {
@@ -221,6 +272,9 @@ export interface UserProgress {
   kanjiNeedsPracticeIds?: string[];
   compoundMasteredIds?: string[];
   compoundReviewIds?: string[];
+  sentenceMasteredIds?: string[];
+  sentenceReviewIds?: string[];
+  kanjiPracticeCounts?: Record<string, number>;
   typingStats?: TypingStats;
   customSentences?: CustomSentenceNote[];
   streakDays: number;

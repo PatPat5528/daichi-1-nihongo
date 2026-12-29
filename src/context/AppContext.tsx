@@ -3,6 +3,7 @@ import type {
   CustomSentenceNote,
   GameId,
   GameRecords,
+  KanjiModalRequest,
   KanjiStatus,
   TabId,
   TypingMistakeItem,
@@ -45,6 +46,8 @@ interface AppContextValue {
   kanjiMasteredSet: Set<string>;
   compoundMasteredSet: Set<string>;
   compoundReviewSet: Set<string>;
+  sentenceMasteredSet: Set<string>;
+  sentenceReviewSet: Set<string>;
 
   toggleFurigana: () => void;
   toggleDarkMode: () => void;
@@ -54,8 +57,11 @@ interface AppContextValue {
   markReview: (id: string, needReview?: boolean) => void;
   toggleGrammarUnderstood: (id: string) => void;
   setKanjiStatus: (id: string, status: KanjiStatus) => void;
+  incrementKanjiPractice: (char: string) => void;
   markCompoundMastered: (id: string, mastered?: boolean) => void;
   markCompoundReview: (id: string, needReview?: boolean) => void;
+  markSentenceMastered: (id: string, mastered?: boolean) => void;
+  markSentenceReview: (id: string, needReview?: boolean) => void;
   recordTypingSession: (payload: {
     cpm: number;
     wpm: number;
@@ -79,6 +85,9 @@ interface AppContextValue {
   setShowQuickRef: (open: boolean) => void;
   showAboutModal: boolean;
   setShowAboutModal: (open: boolean) => void;
+  kanjiModal: KanjiModalRequest | null;
+  openKanjiModal: (req: KanjiModalRequest) => void;
+  closeKanjiModal: () => void;
 }
 
 const AppContext = createContext<AppContextValue | null>(null);
@@ -91,6 +100,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [gamePreset, setGamePreset] = useState<GameLaunchPreset | null>(null);
   const [showQuickRef, setShowQuickRef] = useState(false);
   const [showAboutModal, setShowAboutModal] = useState(false);
+  const [kanjiModal, setKanjiModal] = useState<KanjiModalRequest | null>(null);
+
+  const openKanjiModal = useCallback((req: KanjiModalRequest) => {
+    setKanjiModal(req);
+  }, []);
+
+  const closeKanjiModal = useCallback(() => {
+    setKanjiModal(null);
+  }, []);
 
   // Persist to localStorage
   useEffect(() => {
@@ -129,6 +147,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const compoundReviewSet = useMemo(
     () => new Set(progress.compoundReviewIds || []),
     [progress.compoundReviewIds]
+  );
+  const sentenceMasteredSet = useMemo(
+    () => new Set(progress.sentenceMasteredIds || []),
+    [progress.sentenceMasteredIds]
+  );
+  const sentenceReviewSet = useMemo(
+    () => new Set(progress.sentenceReviewIds || []),
+    [progress.sentenceReviewIds]
   );
 
   const toggleFurigana = useCallback(() => {
@@ -215,6 +241,46 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           ? Array.from(new Set([...curNeeds, id]))
           : curNeeds.filter((x) => x !== id);
       return { ...nextBase, kanjiMasteredIds, kanjiNeedsPracticeIds };
+    });
+  }, []);
+
+  const incrementKanjiPractice = useCallback((char: string) => {
+    if (!char) return;
+    setProgress((prev) => {
+      const nextBase = touchStudyStreak(prev);
+      const counts = { ...(nextBase.kanjiPracticeCounts || {}) };
+      counts[char] = (counts[char] || 0) + 1;
+      return { ...nextBase, kanjiPracticeCounts: counts };
+    });
+  }, []);
+
+  const markSentenceMastered = useCallback((id: string, mastered?: boolean) => {
+    setProgress((prev) => {
+      const nextBase = touchStudyStreak(prev);
+      const curM = nextBase.sentenceMasteredIds || [];
+      const curR = nextBase.sentenceReviewIds || [];
+      const isCur = curM.includes(id);
+      const target = mastered !== undefined ? mastered : !isCur;
+      const sentenceMasteredIds = target
+        ? Array.from(new Set([...curM, id]))
+        : curM.filter((x) => x !== id);
+      const sentenceReviewIds = target ? curR.filter((x) => x !== id) : curR;
+      return { ...nextBase, sentenceMasteredIds, sentenceReviewIds };
+    });
+  }, []);
+
+  const markSentenceReview = useCallback((id: string, needReview?: boolean) => {
+    setProgress((prev) => {
+      const nextBase = touchStudyStreak(prev);
+      const curM = nextBase.sentenceMasteredIds || [];
+      const curR = nextBase.sentenceReviewIds || [];
+      const isCur = curR.includes(id);
+      const target = needReview !== undefined ? needReview : !isCur;
+      const sentenceReviewIds = target
+        ? Array.from(new Set([...curR, id]))
+        : curR.filter((x) => x !== id);
+      const sentenceMasteredIds = target ? curM.filter((x) => x !== id) : curM;
+      return { ...nextBase, sentenceMasteredIds, sentenceReviewIds };
     });
   }, []);
 
@@ -412,6 +478,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     kanjiMasteredSet,
     compoundMasteredSet,
     compoundReviewSet,
+    sentenceMasteredSet,
+    sentenceReviewSet,
     toggleFurigana,
     toggleDarkMode,
     toggleRomaji,
@@ -420,8 +488,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     markReview,
     toggleGrammarUnderstood,
     setKanjiStatus,
+    incrementKanjiPractice,
     markCompoundMastered,
     markCompoundReview,
+    markSentenceMastered,
+    markSentenceReview,
     recordTypingSession,
     recordTypingMistake,
     clearTypingMistake,
@@ -437,6 +508,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setShowQuickRef,
     showAboutModal,
     setShowAboutModal,
+    kanjiModal,
+    openKanjiModal,
+    closeKanjiModal,
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

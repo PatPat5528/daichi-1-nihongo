@@ -50,6 +50,9 @@ export function createDefaultProgress(): UserProgress {
     kanjiNeedsPracticeIds: [...DEFAULT_NEEDS_PRACTICE_KANJI_IDS],
     compoundMasteredIds: [],
     compoundReviewIds: [],
+    sentenceMasteredIds: [],
+    sentenceReviewIds: [],
+    kanjiPracticeCounts: {},
     typingStats: createDefaultTypingStats(),
     customSentences: [],
     streakDays: 0,
@@ -101,6 +104,16 @@ export function loadProgress(): UserProgress {
       compoundReviewIds: Array.isArray(parsed.compoundReviewIds)
         ? parsed.compoundReviewIds
         : [],
+      sentenceMasteredIds: Array.isArray(parsed.sentenceMasteredIds)
+        ? parsed.sentenceMasteredIds
+        : [],
+      sentenceReviewIds: Array.isArray(parsed.sentenceReviewIds)
+        ? parsed.sentenceReviewIds
+        : [],
+      kanjiPracticeCounts:
+        parsed.kanjiPracticeCounts && typeof parsed.kanjiPracticeCounts === 'object'
+          ? parsed.kanjiPracticeCounts
+          : {},
       typingStats: {
         ...createDefaultTypingStats(),
         ...(parsed.typingStats || {}),
@@ -179,6 +192,16 @@ export function validateImportedProgress(raw: unknown): UserProgress | null {
     compoundReviewIds: Array.isArray(obj.compoundReviewIds)
       ? Array.from(new Set(obj.compoundReviewIds.filter((x): x is string => typeof x === 'string')))
       : [],
+    sentenceMasteredIds: Array.isArray(obj.sentenceMasteredIds)
+      ? Array.from(new Set(obj.sentenceMasteredIds.filter((x): x is string => typeof x === 'string')))
+      : [],
+    sentenceReviewIds: Array.isArray(obj.sentenceReviewIds)
+      ? Array.from(new Set(obj.sentenceReviewIds.filter((x): x is string => typeof x === 'string')))
+      : [],
+    kanjiPracticeCounts:
+      obj.kanjiPracticeCounts && typeof obj.kanjiPracticeCounts === 'object'
+        ? (obj.kanjiPracticeCounts as Record<string, number>)
+        : {},
     typingStats:
       typeof obj.typingStats === 'object' && obj.typingStats
         ? {

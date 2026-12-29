@@ -402,3 +402,104 @@ export async function recognizeKanjiHybrid(
     return offlineTop.slice(0, 5);
   }
 }
+
+const glyphRasterCache = new Map<string, Float32Array>();
+
+function rasterizeGlyphFont(char: string): Float32Array | null {
+  const cached = glyphRasterCache.get(char);
+  if (cached) return cached;
+  if (typeof document === 'undefined') return null;
+
+  const size = 64;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+
+  ctx.clearRect(0, 0, size, size);
+  ctx.fillStyle = '#000000';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = '50px "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif';
+  ctx.fillText(char, size / 2, size / 2 + 2);
+
+  const img = ctx.getImageData(0, 0, size, size).data;
+  let minX = size, maxX = -1, minY = size, maxY = -1;
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      if (img[(y * size + x) * 4 + 3] > 35) {
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      }
+    }
+  }
+  if (maxX < minX || maxY < minY) return null;
+
+  const w = maxX - minX + 1;
+  const h = maxY - minY + 1;
+  const span = Math.max(w, h, 1);
+  const padX = (span - w) / 2;
+  const padY = (span - h) / 2;
+
+  const raw = new Float32Array(GRID_SIZE * GRID_SIZE);
+  for (let y = minY; y <= maxY; y++) {
+    for (let x = minX; x <= maxX; x++) {
+      const alpha = img[(y * size + x) * 4 + 3] / 255;
+      if (alpha < 0.14) continue;
+      const nx = Math.round(((10 + ((x - minX + padX) / span) * 80) / 100) * (GRID_SIZE - 1));
+      const ny = Math.round(((10 + ((y - minY + padY) / span) * 80) / 100) * (GRID_SIZE - 1));
+      if (nx >= 0 && nx < GRID_SIZE && ny >= 0 && ny < GRID_SIZE) {
+        const idx = ny * GRID_SIZE + nx;
+        if (alpha > raw[idx]) raw[idx] = alpha;
+      }
+    }
+  }
+
+  // Light 3x3 blur to match rasterizePolylines softness
+  const blurred = new Float32Array(GRID_SIZE * GRID_SIZE);
+  for (let y = 0; y < GRID_SIZE; y++) {
+    for (let x = 0; x < GRID_SIZE; x++) {
+      let sum = 0;
+      let wSum = 0;
+      for (let dy = -1; dy <= 1; dy++) {
+        for (let dx = -1; dx <= 1; dx++) {
+          const nx = x + dx;
+          const ny = y + dy;
+          if (nx >= 0 && nx < GRID_SIZE && ny >= 0 && ny < GRID_SIZE) {
+            const wt = dx === 0 && dy === 0 ? 4 : dx === 0 || dy === 0 ? 2 : 1;
+            sum += raw[ny * GRID_SIZE + nx] * wt;
+            wSum += wt;
+          }
+        }
+      }
+      blurred[y * GRID_SIZE + x] = sum / wSum;
+    }
+  }
+
+  glyphRasterCache.set(char, blurred);
+  return blurred;
+}
+
+/**
+ * Visual pixel-overlap checker for any Kanji character outside our KanjiVG 007-054 dataset.
+ * Returns a similarity percentage in [1..99].
+ */
+export function checkGlyphSimilarity(userStrokes: Stroke[], targetChar: string): number {
+  const validStrokes = userStrokes.filter((s) => s.length >= 2);
+  if (validStrokes.length === 0) return 0;
+
+  const targetRaster = rasterizeGlyphFont(targetChar);
+  if (!targetRaster) return 50;
+
+  const resampled = validStrokes.map((s) => resampleStroke(s, SAMPLE_N));
+  const userNorm = normalizePolylines(resampled);
+  const userRaster = rasterizePolylines(userNorm);
+
+  const cos = cosineSimilarity(userRaster, targetRaster);
+  // Rescale cosine (typical good trace ~0.55-0.85) into intuitive 0..99%
+  const pct = Math.round(Math.min(99, Math.max(5, cos * 118)));
+  return pct;
+}

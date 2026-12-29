@@ -6,7 +6,7 @@ import kanjiJson from './kanji.json';
 import kanjiStrokes1Json from './kanji-strokes-1.json';
 import kanjiStrokes2Json from './kanji-strokes-2.json';
 import kanjiCompoundsJson from './kanji-compounds.json';
-import sentencesJson from './sentences/sentences.json';
+import sentenceManifestJson from './sentences/manifest.json';
 import typingKanaJson from './typing-kana.json';
 import { buildImeDictionary } from '../utils/ime';
 import type {
@@ -22,6 +22,7 @@ import type {
   ParticleDrillQuestion,
   ParticleItem,
   SentenceItem,
+  SentenceManifestData,
   VocabGroupId,
   VocabItem,
 } from '../types';
@@ -32,6 +33,11 @@ const vocabModules = import.meta.glob<{ default: VocabItem[] }>('./vocab/lesson-
   eager: true,
 });
 const grammarModules = import.meta.glob<{ default: GrammarItem[] }>('./grammar/lesson-*.json', {
+  eager: true,
+});
+const sentenceSetModules = import.meta.glob<{
+  default: { id: string; lesson: number; title: string; count: number; items: Omit<SentenceItem, 'setId' | 'lessons' | 'crossLesson' | 'ruby' | 'reading'>[] };
+}>('./sentences/*.json', {
   eager: true,
 });
 
@@ -167,7 +173,27 @@ export const COMPOUND_CATEGORIES: { id: CompoundCategoryId; label: string; short
   { id: 'daily', label: 'Đời sống, Đồ vật & Đếm số', shortLabel: 'Đời sống & Số' },
 ];
 
-export const ALL_SENTENCES: SentenceItem[] = sentencesJson as SentenceItem[];
+export const SENTENCE_MANIFEST: SentenceManifestData = sentenceManifestJson as SentenceManifestData;
+
+export const ALL_SENTENCES: SentenceItem[] = SENTENCE_MANIFEST.sets.flatMap((setMeta) => {
+  const key = `./sentences/${setMeta.file}`;
+  const mod = sentenceSetModules[key];
+  if (!mod || !Array.isArray(mod.default?.items)) return [];
+  return mod.default.items.map((raw) => ({
+    ...raw,
+    setId: setMeta.id,
+    lessons: raw.lesson > 0 ? [raw.lesson] : [1, 11],
+    crossLesson: raw.lesson === 0 || (raw.tags || []).includes('mixed_review'),
+    ruby: raw.jpWithRuby || raw.jp,
+    reading: (raw.hiragana || '').replace(/\s+/g, ''),
+  }));
+});
+
+export const TOTAL_SENTENCES = ALL_SENTENCES.length;
+
+export const KANJI_BY_CHAR: Map<string, KanjiItem> = new Map(
+  ALL_KANJI.map((k) => [k.char, k])
+);
 
 export interface TypingKanaDrill {
   id: string;
