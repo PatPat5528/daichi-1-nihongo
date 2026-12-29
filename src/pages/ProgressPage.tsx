@@ -142,7 +142,17 @@ export const ProgressPage: React.FC = () => {
           </h2>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+        <div className="grid grid-cols-2 lg:grid-cols-6 gap-3 text-xs">
+          <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+            <div className="text-slate-500 dark:text-slate-400 font-semibold">Đánh máy (IME)</div>
+            <div className="text-lg font-extrabold text-teal-700 dark:text-teal-400 mt-1">
+              {progress.typingStats?.bestCpm || 0} CPM
+            </div>
+            <div className="text-[11px] text-slate-500">
+              {progress.typingStats?.bestWpm || 0} WPM · Sprint 60s: {progress.typingStats?.sprint60BestCount || 0} từ
+            </div>
+          </div>
+
           <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
             <div className="text-slate-500 dark:text-slate-400 font-semibold">Luyện viết Kanji</div>
             <div className="text-lg font-extrabold text-teal-700 dark:text-teal-400 mt-1">

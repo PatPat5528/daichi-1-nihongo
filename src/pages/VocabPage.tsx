@@ -21,6 +21,8 @@ import {
 import type { VocabGroupId } from '../types';
 import { RubyText } from '../components/RubyText';
 import { SpeakButton } from '../components/SpeakButton';
+import { JapaneseInput } from '../components/JapaneseInput';
+import { convertRomajiToKana } from '../utils/ime';
 import { katakanaToHiragana, stripVietnameseDiacritics } from '../utils/japanese';
 
 type ViewMode = 'lesson' | 'group';
@@ -65,6 +67,8 @@ export const VocabPage: React.FC = () => {
     const q = query.trim();
     const qVi = stripVietnameseDiacritics(q);
     const qKana = katakanaToHiragana(q.toLowerCase());
+    const qRomajiToKana =
+      /^[a-zA-Z\-']+$/.test(q) ? convertRomajiToKana(q, 'hiragana', true) : '';
 
     // When user types a search query, search across ALL 714 words if they want, or within scope?
     // Searching across current scope when query is empty, and across ALL lessons if user types >= 1 char while keeping keyOnly/statusFilter!
@@ -86,7 +90,9 @@ export const VocabPage: React.FC = () => {
 
       if (!q) return true;
       const matchJp = w.jp.toLowerCase().includes(q.toLowerCase());
-      const matchReading = katakanaToHiragana(w.reading.toLowerCase()).includes(qKana);
+      const wordHira = katakanaToHiragana(w.reading.toLowerCase());
+      const matchReading =
+        wordHira.includes(qKana) || (qRomajiToKana.length > 0 && wordHira.includes(qRomajiToKana));
       const matchVi = stripVietnameseDiacritics(w.vi).includes(qVi);
       const matchPos = stripVietnameseDiacritics(w.pos).includes(qVi);
       return matchJp || matchReading || matchVi || matchPos;
@@ -161,29 +167,19 @@ export const VocabPage: React.FC = () => {
       {/* Search + Key Only + Status Filter Bar */}
       <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3.5 space-y-3">
         <div className="flex flex-col sm:flex-row gap-2.5">
-          {/* Search input */}
-          <div className="relative flex-1">
-            <Search
-              size={16}
-              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
-            />
-            <input
-              type="text"
+          {/* Search input with Built-in IME (gõ gakkou, がっこう, 学校 hoặc tiếng Việt) */}
+          <div className="flex-1 min-w-0">
+            <JapaneseInput
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Tìm nhanh trên toàn bộ 714 từ (Kanji, Hiragana hoặc nghĩa tiếng Việt)..."
-              className="w-full h-10 pl-10 pr-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20"
+              onChange={setQuery}
+              compact={true}
+              defaultMode="romaji"
+              enableKanjiConvert={true}
+              showModeSwitch={true}
+              showVirtualKeyboardButton={true}
+              leftIcon={<Search size={16} />}
+              placeholder="Tìm nhanh 714 từ (gakkou, がっこう, 学校 hoặc tiếng Việt)..."
             />
-            {query && (
-              <button
-                type="button"
-                onClick={() => setQuery('')}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 cursor-pointer"
-                aria-label="Xóa từ khóa tìm kiếm"
-              >
-                <X size={15} />
-              </button>
-            )}
           </div>
 
           {/* Key Only Filter */}

@@ -21,6 +21,8 @@ import {
 import type { CompoundCategoryId, KanjiItem } from '../../types';
 import { RubyText } from '../RubyText';
 import { SpeakButton } from '../SpeakButton';
+import { JapaneseInput } from '../JapaneseInput';
+import { convertRomajiToKana } from '../../utils/ime';
 import { katakanaToHiragana, stripVietnameseDiacritics } from '../../utils/japanese';
 import { CompoundMiniGames, type CompoundGameType } from './CompoundMiniGames';
 
@@ -73,6 +75,8 @@ export const KanjiCompoundsSection: React.FC<KanjiCompoundsSectionProps> = ({
     const qLower = q.toLowerCase();
     const qVi = stripVietnameseDiacritics(q);
     const qKana = katakanaToHiragana(qLower);
+    const qRomajiToKana =
+      /^[a-zA-Z\-']+$/.test(q) ? convertRomajiToKana(q, 'hiragana', true) : '';
 
     return ALL_COMPOUNDS.filter((c) => {
       if (!q && category !== 'all' && c.category !== category) return false;
@@ -81,9 +85,11 @@ export const KanjiCompoundsSection: React.FC<KanjiCompoundsSectionProps> = ({
       if (statusFilter === 'mastered' && !compoundMasteredSet.has(c.id)) return false;
 
       if (!q) return true;
+      const cmpHira = katakanaToHiragana(c.reading);
       return (
         c.jp.includes(q) ||
-        katakanaToHiragana(c.reading).includes(qKana) ||
+        cmpHira.includes(qKana) ||
+        (qRomajiToKana.length > 0 && cmpHira.includes(qRomajiToKana)) ||
         c.romaji.toLowerCase().includes(qLower) ||
         stripVietnameseDiacritics(c.vi).includes(qVi)
       );
@@ -160,28 +166,18 @@ export const KanjiCompoundsSection: React.FC<KanjiCompoundsSectionProps> = ({
       {/* Search + Romaji Toggle + Filters */}
       <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3.5 space-y-3">
         <div className="flex flex-col sm:flex-row gap-2.5">
-          <div className="relative flex-1">
-            <Search
-              size={16}
-              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
-            />
-            <input
-              type="text"
+          <div className="flex-1 min-w-0">
+            <JapaneseInput
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Tìm cụm từ (vd: 学校, がっこう, gakkou, trường học)..."
-              className="w-full h-10 pl-10 pr-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:border-teal-500"
+              onChange={setQuery}
+              compact={true}
+              defaultMode="romaji"
+              enableKanjiConvert={true}
+              showModeSwitch={true}
+              showVirtualKeyboardButton={true}
+              leftIcon={<Search size={16} />}
+              placeholder="Tìm cụm từ (学校, がっこう, gakkou, trường học)..."
             />
-            {query && (
-              <button
-                type="button"
-                onClick={() => setQuery('')}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 cursor-pointer"
-                aria-label="Xóa tìm kiếm"
-              >
-                <X size={15} />
-              </button>
-            )}
           </div>
 
           <button

@@ -166,6 +166,15 @@ export const HomePage: React.FC = () => {
 
             <button
               type="button"
+              onClick={() => setActiveTab('typing')}
+              className="inline-flex items-center gap-2 h-11 px-4 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 font-bold text-sm cursor-pointer transition-colors"
+            >
+              <Keyboard size={16} />
+              <span>Đánh máy tiếng Nhật</span>
+            </button>
+
+            <button
+              type="button"
               onClick={() => setActiveTab('games')}
               className="inline-flex items-center gap-2 h-11 px-4 rounded-xl bg-white/12 hover:bg-white/20 text-white border border-white/20 font-semibold text-sm cursor-pointer transition-colors"
             >

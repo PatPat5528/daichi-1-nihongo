@@ -12,6 +12,8 @@ import type { VocabItem } from '../../types';
 import { useApp } from '../../context/AppContext';
 import { RubyText } from '../RubyText';
 import { SpeakButton } from '../SpeakButton';
+import { JapaneseInput } from '../JapaneseInput';
+import { convertRomajiToKana } from '../../utils/ime';
 import {
   getAcceptedReadings,
   hasKanji,
@@ -89,7 +91,8 @@ export const TypingGame: React.FC<TypingGameProps> = ({ words, onExit }) => {
       return;
     }
 
-    const userNorm = normalizeKanaInput(input);
+    const finalized = convertRomajiToKana(input, 'hiragana', true);
+    const userNorm = normalizeKanaInput(finalized);
     if (!userNorm) return;
 
     const accepted = getAcceptedReadings(current.reading, current.jp);
@@ -299,27 +302,33 @@ export const TypingGame: React.FC<TypingGameProps> = ({ words, onExit }) => {
         )}
       </div>
 
-      {/* Input Form */}
+      {/* Input Form with Built-in Japanese IME */}
       <form onSubmit={handleSubmit} className="space-y-3">
-        <input
-          ref={inputRef}
-          type="text"
+        <JapaneseInput
+          inputRef={inputRef}
           value={input}
-          onChange={(e) => {
-            setInput(e.target.value);
+          onChange={(val) => {
+            setInput(val);
             if (status === 'wrong') setStatus('idle');
           }}
           disabled={status === 'correct' || status === 'revealed'}
-          placeholder="Gõ cách đọc bằng Hiragana (ví dụ: がくせい)..."
-          autoComplete="off"
-          autoCorrect="off"
-          spellCheck={false}
-          className={`w-full h-14 px-4 rounded-2xl border-2 text-center font-jp text-xl font-bold bg-white dark:bg-slate-900 focus:outline-none transition-colors ${
+          defaultMode="hiragana"
+          enableKanjiConvert={false}
+          showModeSwitch={true}
+          showVirtualKeyboardButton={true}
+          placeholder="Gõ Romaji (vd: gakusei → がくせい) hoặc mở bàn phím ảo..."
+          onSubmit={() => {
+            if (status === 'correct' || status === 'revealed') handleNext();
+          }}
+          onAudioShortcut={() =>
+            speakJapanese(current.reading || current.jp, progress.settings.speechRate)
+          }
+          inputClassName={`text-center text-xl font-bold h-14 ${
             status === 'correct'
-              ? 'border-emerald-500 text-emerald-700 dark:text-emerald-300'
+              ? '!border-emerald-500 !text-emerald-700 dark:!text-emerald-300'
               : status === 'wrong'
-                ? 'border-rose-500 text-rose-700 dark:text-rose-300'
-                : 'border-slate-300 dark:border-slate-700 focus:border-teal-600 text-slate-900 dark:text-white'
+                ? '!border-rose-500 !text-rose-700 dark:!text-rose-300'
+                : ''
           }`}
         />
 
