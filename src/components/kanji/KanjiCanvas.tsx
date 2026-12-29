@@ -22,6 +22,7 @@ interface KanjiCanvasProps {
   showStrokeOrder: boolean;
   onToggleStrokeOrder: () => void;
   onRecognize: () => void;
+  recognizeLabel?: string;
   recognizing?: boolean;
   allowTraceAndHint?: boolean;
   canvasPx?: number;
@@ -37,6 +38,7 @@ export const KanjiCanvas: React.FC<KanjiCanvasProps> = ({
   showStrokeOrder,
   onToggleStrokeOrder,
   onRecognize,
+  recognizeLabel = 'Nhận diện chữ vừa viết',
   recognizing = false,
   allowTraceAndHint = true,
   canvasPx = 300,
@@ -439,7 +441,7 @@ export const KanjiCanvas: React.FC<KanjiCanvasProps> = ({
         className="w-full h-11 rounded-2xl bg-teal-700 hover:bg-teal-600 disabled:bg-slate-300 dark:disabled:bg-slate-800 disabled:text-slate-500 text-white font-extrabold text-sm shadow-sm inline-flex items-center justify-center gap-2 cursor-pointer disabled:cursor-not-allowed transition-colors"
       >
         <Sparkles size={16} className={recognizing ? 'animate-spin' : ''} />
-        <span>{recognizing ? 'Đang nhận diện...' : 'Nhận diện chữ vừa viết'}</span>
+        <span>{recognizing ? 'Đang nhận diện...' : recognizeLabel}</span>
       </button>
     </div>
   );

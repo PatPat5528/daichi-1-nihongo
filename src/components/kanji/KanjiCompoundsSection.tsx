@@ -20,6 +20,7 @@ import {
 } from '../../data/loader';
 import type { CompoundCategoryId, KanjiItem } from '../../types';
 import { RubyText } from '../RubyText';
+import { extractUniqueKanji } from '../KanjiText';
 import { SpeakButton } from '../SpeakButton';
 import { JapaneseInput } from '../JapaneseInput';
 import { convertRomajiToKana } from '../../utils/ime';
@@ -42,6 +43,7 @@ export const KanjiCompoundsSection: React.FC<KanjiCompoundsSectionProps> = ({
     toggleRomaji,
     markCompoundMastered,
     markCompoundReview,
+    openKanjiModal,
   } = useApp();
 
   const [category, setCategory] = useState<'all' | CompoundCategoryId>('all');
@@ -345,6 +347,7 @@ export const KanjiCompoundsSection: React.FC<KanjiCompoundsSectionProps> = ({
                   <div className="flex flex-wrap items-center gap-1.5">
                     {cmp.components.map((comp, idx) => {
                       const targetKanji = comp.id ? kanjiById.get(comp.id) : null;
+                      const contextChars = extractUniqueKanji(cmp.jp);
                       return (
                         <React.Fragment key={`${cmp.id}-c-${idx}`}>
                           {idx > 0 && (
@@ -353,7 +356,10 @@ export const KanjiCompoundsSection: React.FC<KanjiCompoundsSectionProps> = ({
                           {targetKanji ? (
                             <button
                               type="button"
-                              onClick={() => onOpenKanjiPractice(targetKanji)}
+                              onClick={() =>
+                                openKanjiModal({ char: targetKanji.char, contextChars })
+                              }
+                              onDoubleClick={() => onOpenKanjiPractice(targetKanji)}
                               title={`Bấm để luyện viết chữ ${targetKanji.char} (#${targetKanji.id}) — ${comp.note}`}
                               className="group/chip inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border border-teal-200 dark:border-teal-800/70 bg-teal-50/60 hover:bg-teal-700 dark:bg-teal-950/40 dark:hover:bg-teal-700 text-slate-900 hover:text-white dark:text-slate-100 transition-colors cursor-pointer"
                             >
@@ -366,9 +372,13 @@ export const KanjiCompoundsSection: React.FC<KanjiCompoundsSectionProps> = ({
                               <PenTool size={11} className="opacity-60 group-hover/chip:opacity-100" />
                             </button>
                           ) : (
-                            <span
-                              title={comp.note}
-                              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300"
+                            <button
+                              type="button"
+                              onClick={() =>
+                                openKanjiModal({ char: comp.char, contextChars })
+                              }
+                              title={`${comp.note} — Bấm để mở bảng vẽ tự do`}
+                              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 hover:border-indigo-500 hover:bg-indigo-50/60 dark:bg-slate-800/70 dark:hover:bg-indigo-950/50 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
                             >
                               <span className="font-jp text-base font-bold leading-none">
                                 {comp.char}
@@ -377,7 +387,7 @@ export const KanjiCompoundsSection: React.FC<KanjiCompoundsSectionProps> = ({
                               <span className="text-[10px] px-1.5 py-0.2 rounded bg-slate-200/80 dark:bg-slate-700 text-slate-500 dark:text-slate-400 font-semibold">
                                 Chưa mở bài viết
                               </span>
-                            </span>
+                            </button>
                           )}
                         </React.Fragment>
                       );

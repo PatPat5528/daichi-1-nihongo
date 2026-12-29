@@ -5,6 +5,7 @@ import {
   GraduationCap,
   Home,
   Keyboard,
+  Languages,
   Moon,
   Share2,
   Sun,
@@ -21,7 +22,8 @@ const NAV_ITEMS: { id: TabId; label: string; mobileLabel: string; icon: LucideIc
   { id: 'home', label: 'Trang chủ', mobileLabel: 'Chính', icon: Home },
   { id: 'vocab', label: 'Từ vựng', mobileLabel: 'Từ vựng', icon: BookOpen },
   { id: 'grammar', label: 'Ngữ pháp', mobileLabel: 'Ngữ pháp', icon: GraduationCap },
-  { id: 'kanji', label: 'Viết Kanji', mobileLabel: 'Kanji', icon: PenTool },
+  { id: 'sentences', label: 'Viết câu', mobileLabel: 'Viết câu', icon: Languages },
+  { id: 'kanji', label: 'Kanji', mobileLabel: 'Kanji', icon: PenTool },
   { id: 'typing', label: 'Đánh máy', mobileLabel: 'Gõ', icon: Keyboard },
   { id: 'games', label: 'Trò chơi', mobileLabel: 'Chơi', icon: Gamepad2 },
   { id: 'progress', label: 'Tiến độ', mobileLabel: 'Tiến độ', icon: TrendingUp },
@@ -55,20 +57,20 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               大
             </div>
             <div className="leading-tight">
-              <div className="font-extrabold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white flex items-center gap-1.5">
+              <div className="font-extrabold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white flex items-center gap-1.5 whitespace-nowrap">
                 <span>Daichi 1</span>
-                <span className="hidden sm:inline-block text-[11px] font-semibold px-1.5 py-0.5 rounded-md bg-teal-50 text-teal-800 dark:bg-teal-950 dark:text-teal-300 border border-teal-200/60 dark:border-teal-800">
+                <span className="hidden 2xl:inline-block text-[11px] font-semibold px-1.5 py-0.5 rounded-md bg-teal-50 text-teal-800 dark:bg-teal-950 dark:text-teal-300 border border-teal-200/60 dark:border-teal-800">
                   {MANIFEST.rangeLabel}
                 </span>
               </div>
-              <div className="text-[11px] text-slate-500 dark:text-slate-400 hidden xs:block sm:block">
+              <div className="text-[11px] text-slate-500 dark:text-slate-400 hidden 2xl:block">
                 Học tiếng Nhật sơ cấp
               </div>
             </div>
           </button>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-1" aria-label="Điều hướng chính">
+          <nav className="hidden md:flex items-center gap-0.5 min-w-0" aria-label="Điều hướng chính">
             {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
               const active = activeTab === id;
               return (
@@ -76,13 +78,13 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                   key={id}
                   type="button"
                   onClick={() => setActiveTab(id)}
-                  className={`relative flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer ${
+                  className={`relative flex items-center gap-1 px-2 xl:px-2.5 py-1.5 rounded-xl text-xs xl:text-[13px] font-semibold whitespace-nowrap transition-all cursor-pointer ${
                     active
                       ? 'bg-teal-700 text-white shadow-sm'
                       : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
                   }`}
                 >
-                  <Icon size={16} />
+                  <Icon size={14} className="shrink-0" />
                   <span>{label}</span>
                   {id === 'progress' && reviewCount > 0 && (
                     <span
@@ -101,7 +103,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
           </nav>
 
           {/* Right Global Controls: Furigana Toggle + Quick Reference + Dark Mode + Share */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="flex items-center gap-1.5 shrink-0">
             {/* Global Furigana Toggle */}
             <button
               type="button"
@@ -112,14 +114,14 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                   : 'Đang TẮT Furigana — Nhấn để bật Hiragana trên đầu chữ Hán'
               }
               aria-pressed={progress.settings.showFurigana}
-              className={`flex items-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer select-none ${
+              className={`flex items-center gap-1.5 h-9 px-2.5 rounded-xl text-xs font-bold border whitespace-nowrap transition-all cursor-pointer select-none ${
                 progress.settings.showFurigana
                   ? 'border-teal-600/40 bg-teal-50 text-teal-800 dark:border-teal-500/40 dark:bg-teal-950/70 dark:text-teal-200'
                   : 'border-slate-300 bg-slate-100 text-slate-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400'
               }`}
             >
               <span className="font-jp text-xs">ふり</span>
-              <span className="hidden sm:inline">Furigana</span>
+              <span className="hidden 2xl:inline">Furigana</span>
               <span
                 className={`inline-block w-2 h-2 rounded-full ${
                   progress.settings.showFurigana ? 'bg-teal-600 dark:bg-teal-400' : 'bg-slate-400'
@@ -133,10 +135,10 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               onClick={() => setShowQuickRef(true)}
               title="Tra cứu nhanh Ngữ pháp, Trợ từ & Gia đình"
               aria-label="Tra cứu nhanh"
-              className="h-9 px-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 flex items-center gap-1.5 text-xs font-semibold cursor-pointer transition-colors"
+              className="h-9 px-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors"
             >
               <Library size={15} />
-              <span className="hidden lg:inline">Tra nhanh</span>
+              <span className="hidden 2xl:inline">Tra nhanh</span>
             </button>
 
             {/* Dark / Light Toggle */}
@@ -198,7 +200,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
         aria-label="Điều hướng di động"
         className="md:hidden fixed bottom-0 inset-x-0 z-30 border-t border-slate-200 bg-white/95 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/95 pb-safe"
       >
-        <div className="grid grid-cols-7 h-15">
+        <div className="flex overflow-x-auto h-15">
           {NAV_ITEMS.map(({ id, mobileLabel, icon: Icon }) => {
             const active = activeTab === id;
             return (
@@ -206,24 +208,24 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                 key={id}
                 type="button"
                 onClick={() => setActiveTab(id)}
-                className={`relative flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition-colors cursor-pointer ${
+                className={`relative flex-1 min-w-[56px] shrink-0 flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition-colors cursor-pointer ${
                   active
                     ? 'text-teal-700 dark:text-teal-400'
                     : 'text-slate-500 dark:text-slate-400'
                 }`}
               >
                 {active && (
-                  <span className="absolute top-0 inset-x-2.5 h-0.5 rounded-full bg-teal-600 dark:bg-teal-400" />
+                  <span className="absolute top-0 inset-x-2 h-0.5 rounded-full bg-teal-600 dark:bg-teal-400" />
                 )}
                 <div className="relative">
-                  <Icon size={19} />
+                  <Icon size={18} />
                   {id === 'progress' && reviewCount > 0 && (
                     <span className="absolute -top-1.5 -right-2.5 min-w-4 h-4 px-1 rounded-full bg-amber-500 text-white text-[9px] font-bold flex items-center justify-center">
                       {reviewCount > 99 ? '99+' : reviewCount}
                     </span>
                   )}
                 </div>
-                <span className="truncate max-w-full px-0.5">{mobileLabel}</span>
+                <span className="truncate max-w-full px-1">{mobileLabel}</span>
               </button>
             );
           })}
