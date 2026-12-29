@@ -283,7 +283,7 @@ export const DrillGame: React.FC<DrillGameProps> = ({ selectedLessons, onExit })
 
         <div className="py-3 text-center">
           <div className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white jp-line">
-            <RubyText html={filledRuby} />
+            <RubyText html={filledRuby} interactive={chosen !== null} />
           </div>
           <p className="text-sm text-slate-500 dark:text-slate-400 mt-2">{current.vi}</p>
         </div>
@@ -317,7 +317,7 @@ export const DrillGame: React.FC<DrillGameProps> = ({ selectedLessons, onExit })
               } ${cls}`}
             >
               {opt.ruby ? (
-                <RubyText html={opt.ruby} className="jp-line" />
+                <RubyText html={opt.ruby} interactive={chosen !== null} className="jp-line" />
               ) : (
                 <span className="font-jp text-xl">{opt.text}</span>
               )}

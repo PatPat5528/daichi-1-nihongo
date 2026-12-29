@@ -274,7 +274,7 @@ export const FlashcardGame: React.FC<FlashcardGameProps> = ({ words, onExit }) =
                 {!viFirst ? (
                   <>
                     <div className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white jp-line">
-                      <RubyText html={current.ruby} forceFurigana={localFurigana} />
+                      <RubyText html={current.ruby} forceFurigana={localFurigana} interactive={false} />
                     </div>
                     {!localFurigana && (
                       <p className="text-xs text-slate-400">

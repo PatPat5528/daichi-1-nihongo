@@ -383,7 +383,7 @@ export const QuizGame: React.FC<QuizGameProps> = ({ words, onExit }) => {
         <div className="py-3">
           {direction === 'jp-vi' ? (
             <div className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white jp-line">
-              <RubyText html={current.target.ruby} />
+              <RubyText html={current.target.ruby} interactive={answered} />
             </div>
           ) : (
             <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
@@ -432,7 +432,7 @@ export const QuizGame: React.FC<QuizGameProps> = ({ words, onExit }) => {
                   {direction === 'jp-vi' ? (
                     <span className="leading-snug block">{opt.vi}</span>
                   ) : (
-                    <RubyText html={opt.ruby} className="text-lg jp-line" />
+                    <RubyText html={opt.ruby} interactive={answered} className="text-lg jp-line" />
                   )}
                 </div>
               </div>

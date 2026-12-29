@@ -444,7 +444,11 @@ const CompoundReadingQuiz: React.FC<{ pool: KanjiCompoundItem[]; onExit: () => v
 
         <div className="py-3 space-y-1.5">
           <div className="text-4xl sm:text-5xl font-bold text-slate-900 dark:text-white jp-line">
-            <RubyText html={cur.item.ruby} forceFurigana={chosen !== null} />
+            <RubyText
+              html={cur.item.ruby}
+              forceFurigana={chosen !== null}
+              interactive={chosen !== null}
+            />
           </div>
           <p className="text-sm font-semibold text-slate-500 dark:text-slate-400">{cur.item.vi}</p>
         </div>
@@ -651,7 +655,11 @@ const CompoundTypingGame: React.FC<{ pool: KanjiCompoundItem[]; onExit: () => vo
 
         <div className="py-3 space-y-1.5">
           <div className="text-4xl sm:text-5xl font-bold text-slate-900 dark:text-white jp-line">
-            <RubyText html={cur.ruby} forceFurigana={status === 'correct' || status === 'revealed'} />
+            <RubyText
+              html={cur.ruby}
+              forceFurigana={status === 'correct' || status === 'revealed'}
+              interactive={status === 'correct' || status === 'revealed'}
+            />
           </div>
           <p className="text-sm font-semibold text-slate-500 dark:text-slate-400">{cur.vi}</p>
         </div>

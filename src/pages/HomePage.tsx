@@ -11,6 +11,7 @@ import {
   CheckCircle2,
   Sparkles,
   Keyboard,
+  Languages,
   Shuffle,
   HelpCircle,
   PenTool,
@@ -25,6 +26,7 @@ import {
   TOTAL_GRAMMAR,
   TOTAL_KANJI,
   TOTAL_KEY_VOCAB,
+  TOTAL_SENTENCES,
   TOTAL_VOCAB,
   VOCAB_BY_LESSON,
 } from '../data/loader';
@@ -116,8 +118,8 @@ export const HomePage: React.FC = () => {
 
           <p className="text-sm sm:text-base text-teal-50/90 leading-relaxed max-w-2xl">
             Trọn bộ <strong>{TOTAL_VOCAB} từ vựng</strong> có Furigana bật/tắt linh hoạt,{' '}
-            <strong>{TOTAL_GRAMMAR} mẫu ngữ pháp</strong>, bảng xưng hô gia đình và 5 trò chơi luyện phản xạ.
-            Tiến độ tự lưu trên máy của bạn, không cần tài khoản.
+            <strong>{TOTAL_GRAMMAR} mẫu ngữ pháp</strong>, <strong>{TOTAL_SENTENCES} câu dịch Nhật ↔ Việt</strong>,{' '}
+            <strong>{TOTAL_KANJI} chữ Kanji</strong> (bấm bất kỳ chữ Hán nào để tập viết ngay!) và bộ gõ tiếng Nhật tích hợp sẵn.
           </p>
 
           {/* Primary CTAs */}
@@ -154,6 +156,15 @@ export const HomePage: React.FC = () => {
                 <span>Luyện {TOTAL_KEY_VOCAB} từ ★ Trọng tâm</span>
               </button>
             )}
+
+            <button
+              type="button"
+              onClick={() => setActiveTab('sentences')}
+              className="inline-flex items-center gap-2 h-11 px-4 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 font-bold text-sm cursor-pointer transition-colors"
+            >
+              <Languages size={16} />
+              <span>Viết {TOTAL_SENTENCES} câu Nhật ↔ Việt</span>
+            </button>
 
             <button
               type="button"

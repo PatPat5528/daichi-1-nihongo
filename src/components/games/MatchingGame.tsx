@@ -244,6 +244,7 @@ export const MatchingGame: React.FC<MatchingGameProps> = ({ words, onExit }) => 
               {tile.side === 'jp' ? (
                 <RubyText
                   html={tile.content}
+                  interactive={false}
                   className="text-base sm:text-lg font-bold text-slate-900 dark:text-white jp-line"
                 />
               ) : (

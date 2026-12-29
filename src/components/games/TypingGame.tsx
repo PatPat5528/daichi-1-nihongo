@@ -278,6 +278,7 @@ export const TypingGame: React.FC<TypingGameProps> = ({ words, onExit }) => {
               <RubyText
                 html={current.ruby}
                 forceFurigana={status === 'correct' || status === 'revealed'}
+                interactive={status === 'correct' || status === 'revealed'}
               />
             </div>
             <p className="text-sm font-medium text-slate-500 dark:text-slate-400">{current.vi}</p>
